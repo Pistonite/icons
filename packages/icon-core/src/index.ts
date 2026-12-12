@@ -4,7 +4,7 @@ import { nibFromRgba, Nibs, nibToRgba } from "./codec/nib.ts";
 
 
 const main = () => {
-    const originalBuf = fs.readFileSync("../../img/icons/shrine/shrine.png");
+    const originalBuf = fs.readFileSync("../../img/icons/rune/ascend.png");
     console.log("Original Size: " + originalBuf.length);
 
     const rgba = pngDecode(originalBuf);
