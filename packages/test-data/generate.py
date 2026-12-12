@@ -9,8 +9,9 @@ Outputs (next to this script):
 - expected.json    { "<name>.png": { width, height, rgba } }
 
 `rgba` is the expected decode result as a Uint32Array of width * height pixels
-(row-major), base64-encoded. Each pixel is packed as 0xRRGGBBAA, and the array
-bytes are little-endian, so it can be loaded with:
+(row-major), base64-encoded. Each pixel is packed as 0xAABBGGRR (same as
+RgbaArray), and the array bytes are little-endian, so the bytes are in R, G, B, A
+order and it can be loaded with:
 
     new Uint32Array(Buffer.from(rgba, "base64").buffer)
 
@@ -40,6 +41,31 @@ from PIL import Image
 OUT_DIR = Path(__file__).resolve().parent
 type Pixel = tuple[int, ...]
 type Pattern = Callable[[int, int], Pixel]
+
+
+def main() -> None:
+    gen_png_test_data()
+
+
+def gen_png_test_data() -> None:
+    png_test_dir = OUT_DIR / "png_test"
+    png_test_dir.mkdir(exist_ok=True)
+    for old in png_test_dir.glob("*.png"):
+        old.unlink()
+    expected = {}
+    for img in all_images():
+        name = img.name
+        assert name not in expected, f"duplicate image name {name}"
+        img.save(png_test_dir / name)
+        expected[name] = {
+            "width": img.width,
+            "height": img.height,
+            "rgba": expected_rgba(img),
+        }
+    with open(png_test_dir / "expected.json", "w") as f:
+        json.dump(expected, f, indent=2, sort_keys=True)
+        f.write("\n")
+    print(f"generated {len(expected)} images")
 
 
 @dataclass
@@ -139,7 +165,7 @@ def expected_rgba(img: TestImage) -> str:
     values = []
     for px in img.flat():
         r, g, b, a = expected_pixel(img, px)
-        values.append((r << 24) | (g << 16) | (b << 8) | a)
+        values.append((a << 24) | (b << 16) | (g << 8) | r)
     raw = struct.pack(f"<{len(values)}I", *values)
     return base64.b64encode(raw).decode("ascii")
 
@@ -234,25 +260,6 @@ def all_images() -> list[TestImage]:
     images.append(grey(1, 513, 3))
 
     return images
-
-
-def main() -> None:
-    for old in OUT_DIR.glob("*.png"):
-        old.unlink()
-    expected = {}
-    for img in all_images():
-        name = img.name
-        assert name not in expected, f"duplicate image name {name}"
-        img.save(OUT_DIR / name)
-        expected[name] = {
-            "width": img.width,
-            "height": img.height,
-            "rgba": expected_rgba(img),
-        }
-    with open(OUT_DIR / "expected.json", "w") as f:
-        json.dump(expected, f, indent=2, sort_keys=True)
-        f.write("\n")
-    print(f"generated {len(expected)} images")
 
 
 if __name__ == "__main__":

@@ -5,12 +5,16 @@ includes:
     taskfile: ./node_modules/mono-dev/task/ecma.yaml
     internal: true
     optional: true
+  test-data:
+    taskfile: ../test-data
+    dir: ../test-data
+    internal: true
 
 tasks:
   check:
     - task: ecma:check
   test:
-    - uv --project src/codec/png_test run src/codec/png_test/generate.py
+    - task: test-data:generate
     - task: ecma:test
   clean:
     - rm -f src/codec/png_test/*.json src/codec/png_test/*.png
