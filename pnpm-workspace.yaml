@@ -1,9 +1,18 @@
 packages:
+  - packages/app-browser
+  - packages/app-core
   - packages/icon-core
 
 
 catalog:
   "@types/node": ^26.6.12
   "@pistonite/pure": ^0.29.11
+  "@pistonite/celera": ^0.3.8
+  "@fluentui/react-components": ^9.75.3
+  "@fluentui/react-icons": ^2.0.348
   mono-dev: github:Pistonight/mono-dev#dist
   fast-png: ^8.0.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react-dom': ^19.3.0
+  '@types/react': ^19.3.3

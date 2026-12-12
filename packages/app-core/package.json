@@ -1,0 +1,29 @@
+{
+    "name": "pistcon-app-core",
+    "type": "module",
+    "private": true,
+    "pistonight/mono-dev": {
+        "lib": true,
+        "oxlint": true
+    },
+    "dependencies": {
+        "@pistonite/pure": "catalog:",
+        "@pistonite/celera": "catalog:",
+        "@fluentui/react-components": "catalog:",
+        "@fluentui/react-icons": "catalog:",
+        "pistcon-core": "workspace:*"
+    },
+    "peerDependencies": {
+        "react": "catalog:",
+        "react-dom": "catalog:"
+    },
+    "devDependencies": {
+        "mono-dev": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:"
+    },
+    "exports": {
+        ".": "./src/index.tsx"
+    },
+    "imports": {}
+}

@@ -153,21 +153,20 @@ export const rgbaFromCss = (input: string): number => {
                 parenClose = input.length;
             }
             const parts = input
-                .substring(parenOpen, parenClose)
-                .replace(",", " ")
-                .split(" ")
-                .map((x) => x.trim())
+                .substring(parenOpen+1, parenClose)
+            .split(/[\s,]+/)
                 .filter(Boolean);
-            r = parseDecColorNumSafe(parts[0], false);
-            g = parseDecColorNumSafe(parts[0], false);
-            b = parseDecColorNumSafe(parts[0], false);
-            a = parseDecColorNumSafe(parts[0], true);
+            r = parseDecColorNumSafe(parts[0]?.trim(), false);
+            g = parseDecColorNumSafe(parts[1]?.trim(), false);
+            b = parseDecColorNumSafe(parts[2]?.trim(), false);
+            a = parseDecColorNumSafe(parts[3]?.trim() || "1", true);
         }
     }
     if (a === 0) {
         return 0;
     }
-    return (a << 24) | (b << 16) | (g << 8) | r;
+    const value = (a << 24) | (b << 16) | (g << 8) | r;
+    return value >>> 0; // this makes it unsigned
 };
 
 const parseHexIntSafe = (c: string | undefined): number => {
@@ -266,6 +265,56 @@ if (import.meta.vitest) {
             const a = make(3, 1);
             a.drawData(a, 0, 0, 1, 0, 2, 1);
             expect(rows(a)).toEqual([[1, 1, 2]]);
+        });
+    });
+
+    describe("rgbaFromCss", () => {
+        // expected values are 0xAABBGGRR
+        it.each([
+            // empty
+            ["", 0],
+            ["  ", 0],
+            // hex with leading #
+            ["#123", 0xff332211],
+            ["#1234", 0x44332211],
+            ["#123456", 0xff563412],
+            ["#12345678", 0x78563412],
+            // hex without leading #
+            ["123", 0xff332211],
+            ["1234", 0x44332211],
+            ["123456", 0xff563412],
+            ["12345678", 0x78563412],
+            // hex letters in either case, surrounding whitespace
+            ["#abcdef", 0xffefcdab],
+            ["#ABCDEF", 0xffefcdab],
+            ["  #fA0  ", 0xff00aaff],
+            // zero alpha is always fully transparent black
+            ["#1230", 0],
+            ["#12345600", 0],
+            ["rgba(1, 2, 3, 0)", 0],
+            // rgb/rgba, alpha defaults to opaque
+            ["rgb(1, 2, 3)", 0xff030201],
+            ["rgba(1, 2, 3)", 0xff030201],
+            ["rgb(1, 2, 3, 0.5)", 0x80030201],
+            ["rgba(1, 2, 3, 0.5)", 0x80030201],
+            ["rgba(1, 2, 3, 1)", 0xff030201],
+            // separators
+            ["rgba(1,2,3,0.5)", 0x80030201],
+            ["rgba(1 2 3 0.5)", 0x80030201],
+            ["rgba( 1 , 2 , 3 , 0.5 )", 0x80030201],
+            // percentages
+            ["rgb(100%, 50%, 0%)", 0xff0080ff],
+            ["rgba(1, 2, 3, 50%)", 0x80030201],
+            // out of range
+            ["rgba(300, -1, 3, 2)", 0xff0300ff],
+            // missing closing paren
+            ["rgba(1, 2, 3, 0.5", 0x80030201],
+        ])("parses %j", (input, expected) => {
+            // compare the bits only, the sign is tested separately
+            expect((rgbaFromCss(input) >>> 0).toString(16)).toBe(expected.toString(16));
+        });
+        it("returns an unsigned integer", () => {
+            expect(rgbaFromCss("#123456")).toBe(0xff563412);
         });
     });
 

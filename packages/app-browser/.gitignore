@@ -1,0 +1,14 @@
+# mono-dev: ecma gitignores
+node_modules
+package-lock.json
+.prettierignore
+.eslintcache
+/eslint.config.js
+/oxlint.config.*
+/tsconfig*.json
+/mono-dev
+/dist
+/docs
+
+*.png
+!/public/favicon.png

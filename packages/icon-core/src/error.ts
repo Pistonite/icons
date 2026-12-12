@@ -7,6 +7,7 @@ export type PistconErr =
     | "png_decode_unsupported_channels"
     | "png_decode_invalid_palette"
     // codec/nib errors
+    | "nib_bad_palette"
     | "nib_bad_dimension"
     | "nib_bad_control"
     | "nib_bad_data"

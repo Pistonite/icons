@@ -18,5 +18,3 @@ tasks:
   test:
     - task: test-data:generate
     - task: ecma:test
-  clean:
-    - rm -f src/codec/png_test/*.json src/codec/png_test/*.png

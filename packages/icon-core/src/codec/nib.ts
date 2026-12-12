@@ -1,6 +1,8 @@
 import type { Result, Void } from "@pistonite/pure/result";
+
 import type { PistconErr } from "../error.ts";
 import { RgbaArray } from "./rgba.ts";
+import type { PistconPalette } from "./defs.ts";
 
 /** Number of pixels of the image (64x64) */
 const SIZE = 64;
@@ -48,11 +50,17 @@ const PatternControlCodes = {
 
 export const nibFromRgba = (
     rgba: RgbaArray,
-    palette: Record<number, NonEscNib>,
+    palette: PistconPalette
 ): Result<Uint8Array, PistconErr> => {
     if (rgba.width !== SIZE || rgba.height !== SIZE) {
         return { err: "nib_bad_dimension" };
     }
+    const rgbaToNibMap = nibCreateRgbaToNibMap(palette);
+    if (rgbaToNibMap.err) {
+        return rgbaToNibMap;
+    }
+    const rgbaToNibMapVal=rgbaToNibMap.val;
+    
     // serialize the raw pattern
     const raw = new Uint8Array(SIZE * SIZE);
     for (let i = 0; i < rgba.data.length; i++) {
@@ -61,7 +69,7 @@ export const nibFromRgba = (
         if (a === 0) {
             raw[i] = Nibs.Transparent;
         } else {
-            const nib = palette[px] || Nibs.Transparent;
+            const nib = rgbaToNibMapVal[px] || Nibs.Transparent;
             raw[i] = nib;
         }
     }
@@ -74,9 +82,29 @@ export const nibFromRgba = (
     return { val: nibStreamDone(stream) };
 };
 
+// prettier-ignore
+const nibCreateRgbaToNibMap = (palette: PistconPalette): Result<Record<number, Nib>, PistconErr> => {
+    const out: Record<number, Nib> = { };
+    let nib = Nibs.Palette1_0;
+    for (let i =0;i<7;i++) {
+        const n1 = palette.data[i]?.outline;
+        if (n1) {
+            if (out[n1]) return { err: "nib_bad_palette" };
+            out[n1] = nib;
+        }
+        const n2 = palette.data[i]?.fill;
+        if (n2) {
+            if (out[n2]) return { err: "nib_bad_palette" };
+            out[n2] = (nib + 1) as Nib;
+        }
+        nib += 2;
+    } 
+    return { val: out };
+}
+
 export const nibToRgba = (
     nib: Uint8Array,
-    palette: Partial<Record<NonEscNib, number>>,
+    palette: PistconPalette
 ): Result<RgbaArray, PistconErr> => {
     const stream: NibStream = {
         data: nib,
@@ -84,7 +112,7 @@ export const nibToRgba = (
     };
     try {
         const rgba = new RgbaArray(SIZE, new Uint32Array(SIZE * SIZE));
-        const result = nibStreamDeserializeRecur(stream, rgba, palette, 0, 0, SIZE);
+        const result = nibStreamDeserializeRecur(stream, rgba, nibCreateNibToRgbaMap(palette), 0, 0, SIZE);
         if (result.err) {
             return result;
         }
@@ -94,6 +122,26 @@ export const nibToRgba = (
         return { err: "nib_bad_data" };
     }
 };
+
+// prettier-ignore
+const nibCreateNibToRgbaMap = (palette: PistconPalette): Record<NonEscNib, number> => {
+    return {
+        [Nibs.Palette1_0]: palette.data[0]?.outline || 0,
+        [Nibs.Palette1_1]: palette.data[0]?.fill || 0,
+        [Nibs.Palette2_0]: palette.data[1]?.outline || 0,
+        [Nibs.Palette2_1]: palette.data[1]?.fill || 0,
+        [Nibs.Palette3_0]: palette.data[2]?.outline || 0,
+        [Nibs.Palette3_1]: palette.data[2]?.fill || 0,
+        [Nibs.Palette4_0]: palette.data[3]?.outline || 0,
+        [Nibs.Palette4_1]: palette.data[3]?.fill || 0,
+        [Nibs.Palette5_0]: palette.data[4]?.outline || 0,
+        [Nibs.Palette5_1]: palette.data[4]?.fill || 0,
+        [Nibs.Palette6_0]: palette.data[5]?.outline || 0,
+        [Nibs.Palette6_1]: palette.data[5]?.fill || 0,
+        [Nibs.Palette7_0]: palette.data[6]?.outline || 0,
+        [Nibs.Palette7_1]: palette.data[6]?.fill || 0,
+    };
+}
 
 const nibStreamSerializeRecur = (
     stream: NibStream,
@@ -567,49 +615,36 @@ const nibStreamDone = (stream: NibStream): Uint8Array => {
 if (import.meta.vitest) {
     const { describe, it, expect } = import.meta.vitest;
 
-    // palette nib -> color, and color -> palette nib
-    const nibValues = [
-        Nibs.Palette1_0,
-        Nibs.Palette1_1,
-        Nibs.Palette2_0,
-        Nibs.Palette2_1,
-        Nibs.Palette3_0,
-        Nibs.Palette3_1,
-        Nibs.Palette4_0,
-        Nibs.Palette4_1,
-        Nibs.Palette5_0,
-        Nibs.Palette5_1,
-        Nibs.Palette6_0,
-        Nibs.Palette6_1,
-        Nibs.Palette7_0,
-        Nibs.Palette7_1,
-    ];
     // 0xAABBGGRR
-    const colorOf = (nib: NonEscNib) =>
-        ((0xff << 24) | (nib << 16) | (0x80 << 8) | (nib * 0x11)) >>> 0;
-    const toColor = {} as Record<NonEscNib, number>;
-    const toNib: Record<number, NonEscNib> = {};
-    for (const nib of nibValues) {
-        toColor[nib] = colorOf(nib);
-        toNib[colorOf(nib)] = nib;
-    }
-    // values: 0 is transparent, 1..14 are palette entries
+    const PALETTE: PistconPalette = {
+        data: [
+            { outline: 0xff028022, fill: 0xff038033 },
+            { outline: 0xff048044, fill: 0xff058055 },
+            { outline: 0xff068066, fill: 0xff078077 },
+            { outline: 0xff088088, fill: 0xff098099 },
+            { outline: 0xff0a80aa, fill: 0xff0b80bb },
+            { outline: 0xff0c80cc, fill: 0xff0d80dd },
+            { outline: 0xff0e80ee, fill: 0xff0f80ff },
+        ],
+    };
+    // index 0 is transparent, 1..14 are palette entries
+    const COLORS = [0, ...PALETTE.data.flatMap((c) => (c ? [c.outline, c.fill] : [0, 0]))];
+    // f returns an index into COLORS
     const makeImage = (f: (x: number, y: number) => number) => {
         const data = new Uint32Array(SIZE * SIZE);
         for (let y = 0; y < SIZE; y++) {
             for (let x = 0; x < SIZE; x++) {
-                const v = f(x, y);
-                data[y * SIZE + x] = v === 0 ? 0 : colorOf(nibValues[v - 1]);
+                data[y * SIZE + x] = COLORS[f(x, y)];
             }
         }
         return new RgbaArray(SIZE, data);
     };
     const roundTrip = (image: RgbaArray) => {
-        const serialized = nibFromRgba(image, toNib);
+        const serialized = nibFromRgba(image, PALETTE);
         if ("err" in serialized) {
             throw new Error(`serialize failed: ${serialized.err}`);
         }
-        const deserialized = nibToRgba(serialized.val, toColor);
+        const deserialized = nibToRgba(serialized.val, PALETTE);
         if ("err" in deserialized) {
             throw new Error(`deserialize failed: ${deserialized.err}`);
         }
@@ -667,7 +702,7 @@ if (import.meta.vitest) {
 
     describe("nibToRgba", () => {
         it("errors on bad control code", () => {
-            expect(nibToRgba(new Uint8Array([0b1110]), toColor)).toEqual({
+            expect(nibToRgba(new Uint8Array([0b1110]), PALETTE)).toEqual({
                 err: "nib_bad_control",
             });
         });
