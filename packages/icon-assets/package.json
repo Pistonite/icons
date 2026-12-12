@@ -1,0 +1,24 @@
+{
+    "name": "pistcon-assets",
+    "type": "module",
+    "private": true,
+    "pistonight/mono-dev": {
+        "lib": "node",
+        "oxlint": true,
+        "nocheck": ["*.json", "*.yaml"]
+    },
+    "dependencies": {
+    },
+    "devDependencies": {
+        "@types/node": "catalog:",
+        "pistcon-core": "workspace:",
+        "mono-dev": "catalog:"
+    },
+    "exports": {
+        ".": "./src/index.ts",
+        "./config.json": "./config.json",
+        "./icons.json": "./icons.json",
+        "./modifiers.json": "./modifiers.json"
+    },
+    "imports": {}
+}

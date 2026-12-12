@@ -1,11 +1,15 @@
 version: '3'
 
 includes:
-  server:
-    taskfile: ./server
-    dir: ./server
+  common:
+    taskfile: ./mono-dev/task/common.yaml
+    flatten: true
+    optional: true
 
-  client:
-    taskfile: ./client
-    dir: ./client
+  app-browser: { taskfile: ./packages/app-browser, dir: ./packages/app-browser, internal: true }
 
+tasks:
+  install:
+    - pnpm install
+  dev:
+    - task: app-browser:dev

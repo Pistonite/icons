@@ -1,0 +1,16 @@
+{
+    "name": "pistcon-benchmark",
+    "type": "module",
+    "version": "0.0.0",
+    "private": true,
+    "pistonight/mono-dev": {
+        "lib": "node",
+        "oxlint": true
+    },
+    "devDependencies": {
+        "pistcon-core": "workspace:*",
+        "@types/node": "catalog:",
+        "mono-dev": "catalog:"
+    },
+    "imports": {}
+}

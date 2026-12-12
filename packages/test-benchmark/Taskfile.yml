@@ -1,0 +1,26 @@
+version: '3'
+
+includes:
+  ecma:
+    taskfile: ./node_modules/mono-dev/task/ecma.yaml
+    internal: true
+    optional: true
+
+tasks:
+  check:
+    - task: ecma:check
+  fix:
+    - task: ecma:fix
+  # test:
+  #   - task: test-data:generate
+  #   - task: ecma:test
+  # build:
+  #   desc: Build minimized library for benchmark. Note this is not needed to build for production
+  #   cmds:
+  #     - pnpm exec mono publish --dry-run
+  bench:
+    desc: Run benchmarks
+    # deps: [build]
+    cmds:
+      - node src/run.ts
+

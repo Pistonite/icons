@@ -1,0 +1,20 @@
+{
+    "version": "0.5.0",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "^12",
+            "onFail": "error"
+        },
+        "runtime": [
+            {
+                "name": "node",
+                "version": "^26.15.0",
+                "onFail": "error"
+            }
+        ]
+    },
+    "dependencies": {
+        "mono-dev": "catalog:"
+    }
+}

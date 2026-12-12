@@ -1,0 +1,154 @@
+{
+    "colors": [
+        { "name": "standard_blue", "outline": "#69a2d5", "fill": "#c1fefe" },
+        { "name": "standard_orange", "outline": "#8c5e28", "fill": "#ffffb5" },
+        { "name": "standard_green", "outline": "#568c28", "fill": "#c8e6af" },
+        { "name": "standard_pink", "outline": "#d57b69", "fill": "#fec1d3" },
+        { "name": "standard_purple", "outline": "#613b75", "fill": "#b96cf5" },
+        { "name": "standard_gray", "outline": "#333333", "fill": "#eeeeee" },
+        { "name": "malice_purple", "outline": "#f24c99", "fill": "#ffc0fa" },
+        { "name": "deep_orange", "outline": "#8c5e28", "fill": "#ff9900" },
+        { "name": "medoh_green", "outline": "#568c28", "fill": "#fdfdfd" },
+        { "name": "naboris_orange", "outline": "#8c5e28", "fill": "#fdfdfd" },
+        { "name": "ruta_blue", "outline": "#69a2d5", "fill": "#fdfdfd" },
+        { "name": "rudania_red", "outline": "#d57b69", "fill": "#fdfdfd" },
+        { "name": "light_gold", "outline": "#cfa240", "fill": "#ffd700" },
+        { "name": "dark_gold", "outline": "#cfa240", "fill": "#000000" },
+        { "name": "ultra_red", "outline": "#633830", "fill": "#f0673a" },
+        { "name": "fuse_blue", "outline": "#2a767d", "fill": "#59ffff" }
+    ],
+    "palettes": [
+        {
+            "name": "standard_blue",
+            "colors": [ "standard_blue", "standard_blue", "standard_blue", "standard_blue" ]
+        },
+        {
+            "name": "standard_orange",
+            "colors": [
+                "standard_orange", "standard_orange",
+                "standard_orange", "standard_orange",
+                "standard_orange", "standard_orange", "standard_orange"
+            ]
+        },
+        {
+            "name": "incomplete",
+            "colors": [
+                "standard_blue", "standard_blue",
+                "standard_orange", "standard_orange",
+                "standard_orange", "standard_orange", "standard_orange"
+            ]
+        },
+        {
+            "name": "standard_green",
+            "colors": [
+                "standard_green", "standard_green",
+                "standard_green", "standard_green",
+                "standard_green", "standard_green", "standard_green"
+            ]
+        },
+        {
+            "name": "standard_pink",
+            "colors": [
+                "standard_pink", "standard_pink",
+                "standard_pink", "standard_pink",
+                "standard_pink", "standard_pink", "standard_pink"
+            ]
+        },
+        {
+            "name": "standard_purple",
+            "colors": [
+                "standard_purple", "standard_purple",
+                "standard_purple", "standard_purple",
+                "standard_purple", "standard_purple", "standard_purple"
+            ]
+        },
+        {
+            "name": "standard_gray",
+            "colors": [
+                "standard_gray", "standard_gray",
+                "standard_gray", "standard_gray",
+                "standard_gray", "standard_gray", "standard_gray"
+            ]
+        },
+        {
+            "name": "malice",
+            "colors": [
+                "malice_purple", "malice_purple",
+                "malice_purple", "malice_purple",
+                "malice_purple", "malice_purple", "malice_purple"
+            ]
+        },
+        {
+            "name": "master_cycle",
+            "colors": [
+                "deep_orange", "deep_orange",
+                "deep_orange", "deep_orange",
+                "deep_orange", "deep_orange", "deep_orange"
+            ]
+        },
+        {
+            "name": "medoh",
+            "colors": [
+                "standard_green", "standard_green",
+                "medoh_green", "medoh_green",
+                "medoh_green", "medoh_green", "medoh_green"
+            ]
+        },
+        {
+            "name": "ruta",
+            "colors": [
+                "standard_blue", "standard_blue",
+                "ruta_blue", "ruta_blue",
+                "ruta_blue", "ruta_blue", "ruta_blue"
+            ]
+        },
+        {
+            "name": "naboris",
+            "colors": [
+                "standard_orange", "standard_orange",
+                "naboris_orange", "naboris_orange",
+                "naboris_orange", "naboris_orange", "naboris_orange"
+            ]
+        },
+        {
+            "name": "rudania",
+            "colors": [
+                "standard_pink", "standard_pink",
+                "rudania_red", "rudania_red",
+                "rudania_red", "rudania_red", "rudania_red"
+            ]
+        },
+        {
+            "name": "gold",
+            "colors": [
+                "light_gold", "light_gold",
+                "naboris_orange", "naboris_orange",
+                "naboris_orange", "naboris_orange", "naboris_orange"
+            ]
+        },
+        {
+            "name": "dark_gold",
+            "colors": [
+                "dark_gold", "dark_gold",
+                "dark_gold", "dark_gold",
+                "dark_gold", "dark_gold", "dark_gold"
+            ]
+        },
+        {
+            "name": "ultra_red",
+            "colors": [
+                "ultra_red", "ultra_red",
+                "ultra_red", "ultra_red",
+                "ultra_red", "ultra_red", "ultra_red"
+            ]
+        },
+        {
+            "name": "fuse_blue",
+            "colors": [
+                "fuse_blue", "fuse_blue",
+                "fuse_blue", "fuse_blue",
+                "fuse_blue", "fuse_blue", "fuse_blue"
+            ]
+        }
+    ]
+}

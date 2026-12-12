@@ -1,0 +1,26 @@
+{
+    "name": "pistcon-app-browser",
+    "type": "module",
+    "private": true,
+    "pistonight/mono-dev": {
+        "oxlint": true,
+        "import.meta.env": {
+            "COMMIT": true,
+            "VERSION": "../../package.json"
+        }
+    },
+    "dependencies": {
+        "@pistonite/pure": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "pistcon-core": "workspace:*",
+        "pistcon-app-core": "workspace:*"
+    },
+    "devDependencies": {
+        "mono-dev": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "pistcon-assets": "workspace:*"
+    },
+    "imports": {}
+}

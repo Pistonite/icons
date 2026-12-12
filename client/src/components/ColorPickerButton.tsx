@@ -110,35 +110,3 @@ export const ColorPickerButton: React.FC<ColorPickerButtonProps> = ({
     );
 };
 
-export type ColorInputProps = {
-    color: string;
-    setColor: (color: string) => void;
-};
-
-const HEX_REGEX = /^#[0-9a-fA-F]{6}$/;
-
-export const ColorInput: React.FC<ColorInputProps> = ({ color, setColor }) => {
-    const [value, setValue] = useState(color);
-    /* eslint-disable react-hooks/exhaustive-deps */
-    useEffect(() => {
-        if (value !== color) {
-            setValue(color);
-        }
-    }, [color]);
-    /* eslint-enable react-hooks/exhaustive-deps */
-    return (
-        <Input
-            contentBefore={<ColorCube color={color} />}
-            value={value}
-            onChange={(_, { value }) => {
-                if (!value.startsWith("#")) {
-                    value = "#" + value;
-                }
-                setValue(value);
-                if (value.match(HEX_REGEX)) {
-                    setColor(value);
-                }
-            }}
-        />
-    );
-};
