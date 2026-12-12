@@ -1,0 +1,16 @@
+version: '3'
+
+includes:
+  ecma:
+    taskfile: ./node_modules/mono-dev/task/ecma.yaml
+    internal: true
+    optional: true
+
+tasks:
+  check:
+    - task: ecma:check
+  test:
+    - uv --project src/codec/png_test run src/codec/png_test/generate.py
+    - task: ecma:test
+  clean:
+    - rm -f src/codec/png_test/*.json src/codec/png_test/*.png

@@ -1,0 +1,23 @@
+{
+    "name": "pistcon-core",
+    "type": "module",
+    "private": true,
+    "pistonight/mono-dev": {
+        "lib": true,
+        "oxlint": true
+    },
+    "dependencies": {
+        "@pistonite/pure": "catalog:",
+        "fast-png": "catalog:"
+    },
+    "devDependencies": {
+        "@types/node": "catalog:",
+        "mono-dev": "catalog:"
+    },
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "imports": {
+        "#codec": "./src/codec/index.ts"
+    }
+}
