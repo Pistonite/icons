@@ -132,10 +132,10 @@ export const pngEncode = (rgba: RgbaArray): Result<Uint8Array, PistconErr> => {
     const data = new Uint8Array(rgba.data.byteLength);
     for (let i = 0; i < rgba.data.length; i++) {
         const px = rgba.data[i];
-        data[i*4] = px & 0xff;
-        data[i*4+1] = (px>>8) & 0xff;
-        data[i*4+2] = (px>>16) & 0xff;
-        data[i*4+3] = (px>>24) & 0xff;
+        data[i * 4] = px & 0xff;
+        data[i * 4 + 1] = (px >> 8) & 0xff;
+        data[i * 4 + 2] = (px >> 16) & 0xff;
+        data[i * 4 + 3] = (px >> 24) & 0xff;
     }
     try {
         const bytes = pngEncodeRaw({
@@ -143,15 +143,14 @@ export const pngEncode = (rgba: RgbaArray): Result<Uint8Array, PistconErr> => {
             depth: 8,
             width: rgba.width,
             height: rgba.height,
-            data
+            data,
         });
-        return { val: bytes }
-    } catch(e) {
+        return { val: bytes };
+    } catch (e) {
         console.error(e);
-        return { err: "png_encode_error"};
+        return { err: "png_encode_error" };
     }
-
-}
+};
 
 if (import.meta.vitest) {
     const { describe, it, expect } = import.meta.vitest;
@@ -162,7 +161,9 @@ if (import.meta.vitest) {
         it.each(Object.entries(expectedData))(
             "decode test file %s",
             (fileName, { width, height, rgba }) => {
-                const pngBytes = fs.readFileSync(new URL(`../../../test-data/png_test/${fileName}`, import.meta.url));
+                const pngBytes = fs.readFileSync(
+                    new URL(`../../../test-data/png_test/${fileName}`, import.meta.url),
+                );
                 const result = pngDecode(pngBytes);
                 if ("err" in result) {
                     throw new Error(`failed to decode ${fileName}: ${result.err}`);

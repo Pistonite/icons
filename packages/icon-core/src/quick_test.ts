@@ -12,13 +12,20 @@ import { nibFromRgba, Nibs, nibToRgba, type NonEscNib } from "./codec/nib.ts";
 import { pngDecode, pngEncode } from "./codec/png.ts";
 
 const PALETTE_NIBS: NonEscNib[] = [
-    Nibs.Palette1_0, Nibs.Palette1_1,
-    Nibs.Palette2_0, Nibs.Palette2_1,
-    Nibs.Palette3_0, Nibs.Palette3_1,
-    Nibs.Palette4_0, Nibs.Palette4_1,
-    Nibs.Palette5_0, Nibs.Palette5_1,
-    Nibs.Palette6_0, Nibs.Palette6_1,
-    Nibs.Palette7_0, Nibs.Palette7_1,
+    Nibs.Palette1_0,
+    Nibs.Palette1_1,
+    Nibs.Palette2_0,
+    Nibs.Palette2_1,
+    Nibs.Palette3_0,
+    Nibs.Palette3_1,
+    Nibs.Palette4_0,
+    Nibs.Palette4_1,
+    Nibs.Palette5_0,
+    Nibs.Palette5_1,
+    Nibs.Palette6_0,
+    Nibs.Palette6_1,
+    Nibs.Palette7_0,
+    Nibs.Palette7_1,
 ];
 
 const findPngs = (dir: string): string[] =>
@@ -46,7 +53,8 @@ const main = () => {
     for (const file of files) {
         const name = path.relative(imgDir, file);
         const original = fs.readFileSync(file);
-        const skip = (note: string) => rows.push([name, String(original.length), "-", "-", "-", note]);
+        const skip = (note: string) =>
+            rows.push([name, String(original.length), "-", "-", "-", note]);
 
         const rgba = pngDecode(original);
         if (rgba.err) {
@@ -91,7 +99,9 @@ const main = () => {
         }
 
         // transparent pixels are all 0 after the round trip
-        const lossless = rgba.val.data.every((px, i) => (px >>> 24 === 0 ? 0 : px) === rgba2.val.data[i]);
+        const lossless = rgba.val.data.every(
+            (px, i) => (px >>> 24 === 0 ? 0 : px) === rgba2.val.data[i],
+        );
 
         totalOriginal += original.length;
         totalNib += nib.val.length;
@@ -106,11 +116,24 @@ const main = () => {
         ]);
     }
 
-    rows.push(["total (encoded only)", String(totalOriginal), String(totalNib), String(totalReencoded), "", ""]);
+    rows.push([
+        "total (encoded only)",
+        String(totalOriginal),
+        String(totalNib),
+        String(totalReencoded),
+        "",
+        "",
+    ]);
 
     const widths = rows[0].map((_, col) => Math.max(...rows.map((row) => row[col].length)));
     for (const row of rows) {
-        console.log(row.map((cell, col) => (col === 0 || col >= 4 ? cell.padEnd(widths[col]) : cell.padStart(widths[col]))).join("  "));
+        console.log(
+            row
+                .map((cell, col) =>
+                    col === 0 || col >= 4 ? cell.padEnd(widths[col]) : cell.padStart(widths[col]),
+                )
+                .join("  "),
+        );
     }
 };
 

@@ -25,8 +25,8 @@ export const Nibs = {
 } as const;
 // oxlint-disable-next-line mono-dev/no-keyof-typeof-alias
 export type NibType = keyof typeof Nibs;
-export type Nib = typeof Nibs[NibType];
-export type NonEscNib = typeof Nibs[Exclude<NibType, "Transparent"|"Escape">]
+export type Nib = (typeof Nibs)[NibType];
+export type NonEscNib = (typeof Nibs)[Exclude<NibType, "Transparent" | "Escape">];
 
 const PatternControlCodes = {
     AllSame: 0,
@@ -46,7 +46,10 @@ const PatternControlCodes = {
     Four: 0b1111,
 } as const;
 
-export const nibFromRgba = (rgba: RgbaArray, palette: Record<number, NonEscNib>): Result<Uint8Array, PistconErr> => {
+export const nibFromRgba = (
+    rgba: RgbaArray,
+    palette: Record<number, NonEscNib>,
+): Result<Uint8Array, PistconErr> => {
     if (rgba.width !== SIZE || rgba.height !== SIZE) {
         return { err: "nib_bad_dimension" };
     }
@@ -65,16 +68,19 @@ export const nibFromRgba = (rgba: RgbaArray, palette: Record<number, NonEscNib>)
 
     const stream: NibStream = {
         data: new Uint8Array(2048),
-        nibIndex: 0
+        nibIndex: 0,
     };
     nibStreamSerializeRecur(stream, raw, 0, 0, SIZE);
-    return { val: nibStreamDone(stream) }
-}
+    return { val: nibStreamDone(stream) };
+};
 
-export const nibToRgba = (nib: Uint8Array, palette: Partial<Record<NonEscNib, number>>): Result<RgbaArray, PistconErr> => {
+export const nibToRgba = (
+    nib: Uint8Array,
+    palette: Partial<Record<NonEscNib, number>>,
+): Result<RgbaArray, PistconErr> => {
     const stream: NibStream = {
         data: nib,
-        nibIndex: 0
+        nibIndex: 0,
     };
     try {
         const rgba = new RgbaArray(SIZE, new Uint32Array(SIZE * SIZE));
@@ -83,13 +89,19 @@ export const nibToRgba = (nib: Uint8Array, palette: Partial<Record<NonEscNib, nu
             return result;
         }
         return { val: rgba };
-    } catch(e) {
+    } catch (e) {
         console.error(e);
         return { err: "nib_bad_data" };
     }
-}
+};
 
-const nibStreamSerializeRecur = (stream: NibStream, raw: Uint8Array, x: number, y: number, block: number) => {
+const nibStreamSerializeRecur = (
+    stream: NibStream,
+    raw: Uint8Array,
+    x: number,
+    y: number,
+    block: number,
+) => {
     if (block === 1) {
         nibStreamWrite(stream, raw[y * SIZE + x] as Nib);
         return;
@@ -192,12 +204,12 @@ const nibStreamSerializeRecur = (stream: NibStream, raw: Uint8Array, x: number, 
 };
 
 interface NibRawCompareResult {
-    aEQb: boolean,
-    aEQc: boolean,
-    aEQd: boolean,
-    bEQc: boolean,
-    bEQd: boolean,
-    cEQd: boolean,
+    aEQb: boolean;
+    aEQc: boolean;
+    aEQd: boolean;
+    bEQc: boolean;
+    bEQd: boolean;
+    cEQd: boolean;
 }
 
 /**
@@ -240,13 +252,13 @@ const nibCompare = (raw: Uint8Array, x: number, y: number, block: number): NibRa
 };
 
 const nibStreamDeserializeRecur = (
-    stream: NibStream, 
-    rgba: RgbaArray, 
+    stream: NibStream,
+    rgba: RgbaArray,
     palette: Partial<Record<NonEscNib, number>>,
     x: number,
     y: number,
     block: number,
-    ): Void<PistconErr> => {
+): Void<PistconErr> => {
     if (block === 1) {
         const nib = nibStreamRead(stream);
         const pixel = palette[nib as NonEscNib] || 0;
@@ -522,8 +534,8 @@ const nibStreamDeserializeRecur = (
 };
 
 interface NibStream {
-    data: Uint8Array,
-    nibIndex: number,
+    data: Uint8Array;
+    nibIndex: number;
 }
 const nibStreamRead = (stream: NibStream): Nib => {
     const i = stream.nibIndex++;
@@ -534,7 +546,7 @@ const nibStreamRead = (stream: NibStream): Nib => {
         return (byte & 0xf) as Nib;
     }
     return ((byte & 0xf0) >> 4) as Nib;
-}
+};
 const nibStreamWrite = (stream: NibStream, value: Nib) => {
     const i = stream.nibIndex++;
     const byteI = i >> 1;
@@ -544,26 +556,37 @@ const nibStreamWrite = (stream: NibStream, value: Nib) => {
         stream.data = bigger;
     }
     if (i % 2 === 0) {
-        return stream.data[byteI] = value;
+        return (stream.data[byteI] = value);
     }
-    return stream.data[byteI] |= (value << 4);
-}
+    return (stream.data[byteI] |= value << 4);
+};
 const nibStreamDone = (stream: NibStream): Uint8Array => {
     return stream.data.subarray(0, (stream.nibIndex + 1) >> 1);
-}
+};
 
 if (import.meta.vitest) {
     const { describe, it, expect } = import.meta.vitest;
 
     // palette nib -> color, and color -> palette nib
     const nibValues = [
-        Nibs.Palette1_0, Nibs.Palette1_1, Nibs.Palette2_0, Nibs.Palette2_1,
-        Nibs.Palette3_0, Nibs.Palette3_1, Nibs.Palette4_0, Nibs.Palette4_1,
-        Nibs.Palette5_0, Nibs.Palette5_1, Nibs.Palette6_0, Nibs.Palette6_1,
-        Nibs.Palette7_0, Nibs.Palette7_1,
+        Nibs.Palette1_0,
+        Nibs.Palette1_1,
+        Nibs.Palette2_0,
+        Nibs.Palette2_1,
+        Nibs.Palette3_0,
+        Nibs.Palette3_1,
+        Nibs.Palette4_0,
+        Nibs.Palette4_1,
+        Nibs.Palette5_0,
+        Nibs.Palette5_1,
+        Nibs.Palette6_0,
+        Nibs.Palette6_1,
+        Nibs.Palette7_0,
+        Nibs.Palette7_1,
     ];
     // 0xAABBGGRR
-    const colorOf = (nib: NonEscNib) => ((0xff << 24) | (nib << 16) | (0x80 << 8) | (nib * 0x11)) >>> 0;
+    const colorOf = (nib: NonEscNib) =>
+        ((0xff << 24) | (nib << 16) | (0x80 << 8) | (nib * 0x11)) >>> 0;
     const toColor = {} as Record<NonEscNib, number>;
     const toNib: Record<number, NonEscNib> = {};
     for (const nib of nibValues) {
@@ -613,10 +636,12 @@ if (import.meta.vitest) {
         }
         it.each(quadCases)("quadrants %s at scale %i", (labels, scale) => {
             const values = [0, 5, 9, 14];
-            roundTrip(makeImage((x, y) => {
-                const q = (Math.floor(x / scale) & 1) + 2 * (Math.floor(y / scale) & 1);
-                return values[Number(labels[q])];
-            }));
+            roundTrip(
+                makeImage((x, y) => {
+                    const q = (Math.floor(x / scale) & 1) + 2 * (Math.floor(y / scale) & 1);
+                    return values[Number(labels[q])];
+                }),
+            );
         });
         it("pseudo-random images", () => {
             let seed = 12345;
@@ -625,22 +650,26 @@ if (import.meta.vitest) {
                 const colors = 1 + (t % 15);
                 const cell = 1 << (t % 6);
                 const cells = new Map<number, number>();
-                roundTrip(makeImage((x, y) => {
-                    const key = Math.floor(y / cell) * SIZE + Math.floor(x / cell);
-                    let v = cells.get(key);
-                    if (v === undefined) {
-                        v = rand() % colors;
-                        cells.set(key, v);
-                    }
-                    return v;
-                }));
+                roundTrip(
+                    makeImage((x, y) => {
+                        const key = Math.floor(y / cell) * SIZE + Math.floor(x / cell);
+                        let v = cells.get(key);
+                        if (v === undefined) {
+                            v = rand() % colors;
+                            cells.set(key, v);
+                        }
+                        return v;
+                    }),
+                );
             }
         });
     });
 
     describe("nibToRgba", () => {
         it("errors on bad control code", () => {
-            expect(nibToRgba(new Uint8Array([0b1110]), toColor)).toEqual({ err: "nib_bad_control" });
+            expect(nibToRgba(new Uint8Array([0b1110]), toColor)).toEqual({
+                err: "nib_bad_control",
+            });
         });
     });
 }

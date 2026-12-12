@@ -13,6 +13,8 @@ includes:
 tasks:
   check:
     - task: ecma:check
+  fix:
+    - task: ecma:fix
   test:
     - task: test-data:generate
     - task: ecma:test

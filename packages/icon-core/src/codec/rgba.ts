@@ -1,8 +1,7 @@
-
 export class RgbaArray {
-    width: number;
+    public readonly width: number;
     /** Each pixel is 0xAABBGGRR */
-    public data: Uint32Array;
+    public readonly data: Uint32Array;
     constructor(width: number, data: Uint32Array) {
         this.width = width;
         this.data = data;
@@ -13,17 +12,17 @@ export class RgbaArray {
     }
 
     public get(x: number, y: number): number {
-        if (x < 0 || x>=this.width || y < 0 || y >=this.height) {
+        if (x < 0 || x >= this.width || y < 0 || y >= this.height) {
             return 0;
         }
-        return this.data[y*this.width+x];
+        return this.data[y * this.width + x];
     }
 
     public set(x: number, y: number, rgba: number) {
-        if (x < 0 || x>=this.width || y < 0 || y >=this.height) {
+        if (x < 0 || x >= this.width || y < 0 || y >= this.height) {
             return;
         }
-        this.data[y*this.width+x] = rgba;
+        this.data[y * this.width + x] = rgba;
     }
 
     /**
@@ -32,12 +31,14 @@ export class RgbaArray {
      * get applied again.
      */
     public drawData(
-        data: RgbaArray, 
-        srcX: number, 
-        srcY: number, 
+        data: RgbaArray,
+        srcX: number,
+        srcY: number,
         dstX: number,
         dstY: number,
-        width: number, height: number) {
+        width: number,
+        height: number,
+    ) {
         // clip the rect to the src and dst bounds
         if (srcX < 0) {
             dstX -= srcX;
@@ -73,13 +74,158 @@ export class RgbaArray {
     }
 }
 
+/**
+ * Convert 0xAABBGGRR to hex in RRGGBB if A is 255, or RRGGBBAA if A is not 255.
+ * Leading # is not returned
+ */
+export const rgbaToHex = (rgba: number, alwaysIncludeAlpha: boolean = false): string => {
+    const a = rgba >>> 24;
+    if (a === 0) {
+        return "00000000";
+    }
+    const r = rgba & 0xff;
+    const g = (rgba >> 8) & 0xff;
+    const b = (rgba >> 16) & 0xff;
+    // these are lowercase per ECMA spec
+    const rHex = r.toString(16);
+    const gHex = g.toString(16);
+    const bHex = b.toString(16);
+    if (a !== 255 || alwaysIncludeAlpha) {
+        const aHex = a.toString(16);
+        return `${rHex}${gHex}${bHex}${aHex}`;
+    }
+    return `${rHex}${gHex}${bHex}`;
+};
+
+/**
+ * Convert some CSS color format to 0xAABBGGRR:
+ *
+ * - Hex (optional leading #):
+ *   - RGB
+ *   - RGBA
+ *   - RRGGBB
+ *   - RRGGBBAA
+ *
+ * - Decimal (optional alpha, R/G/B is 0-255 and A is 0-1. Either can be percentage; Comma can be space)
+ *   - rgb(R, G, B, A)
+ *   - rgba(R, G, B, A)
+ */
+export const rgbaFromCss = (input: string): number => {
+    input = input.trim();
+    if (!input) {
+        return 0;
+    }
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let a = 0;
+    if (input.startsWith("#")) {
+        // graceful parsing
+        if (input.length <= 5) {
+            r = parseHexIntSafe(input[1]) * 17;
+            g = parseHexIntSafe(input[2]) * 17;
+            b = parseHexIntSafe(input[3]) * 17;
+            a = parseHexIntSafe(input[4] || "f") * 17;
+        } else {
+            r = parseHexIntSafe(input.substring(1, 3));
+            g = parseHexIntSafe(input.substring(3, 5));
+            b = parseHexIntSafe(input.substring(5, 7));
+            a = parseHexIntSafe(input.substring(7, 9) || "ff");
+        }
+    } else {
+        const parenOpen = input.indexOf("(");
+        if (parenOpen === -1) {
+            // parse as hex
+            if (input.length <= 4) {
+                r = parseHexIntSafe(input[0]) * 17;
+                g = parseHexIntSafe(input[1]) * 17;
+                b = parseHexIntSafe(input[2]) * 17;
+                a = parseHexIntSafe(input[3] || "f") * 17;
+            } else {
+                r = parseHexIntSafe(input.substring(0, 2));
+                g = parseHexIntSafe(input.substring(2, 4));
+                b = parseHexIntSafe(input.substring(4, 6));
+                a = parseHexIntSafe(input.substring(6, 8) || "ff");
+            }
+        } else {
+            let parenClose = input.lastIndexOf(")");
+            if (parenClose === -1) {
+                parenClose = input.length;
+            }
+            const parts = input
+                .substring(parenOpen, parenClose)
+                .replace(",", " ")
+                .split(" ")
+                .map((x) => x.trim())
+                .filter(Boolean);
+            r = parseDecColorNumSafe(parts[0], false);
+            g = parseDecColorNumSafe(parts[0], false);
+            b = parseDecColorNumSafe(parts[0], false);
+            a = parseDecColorNumSafe(parts[0], true);
+        }
+    }
+    if (a === 0) {
+        return 0;
+    }
+    return (a << 24) | (b << 16) | (g << 8) | r;
+};
+
+const parseHexIntSafe = (c: string | undefined): number => {
+    if (!c) {
+        return 0;
+    }
+    let result = 0;
+    for (let i = 0; i < c.length; i++) {
+        const code = c.charCodeAt(i);
+        if (code >= 48 && code < 58) {
+            // 0-9
+            result *= 16;
+            result += code - 48;
+        } else if (code >= 65 && code < 65 + 6) {
+            // A-F
+            result *= 16;
+            result += code - 65 + 10;
+        } else if (code >= 97 && code < 97 + 6) {
+            // a-f
+            result *= 16;
+            result += code - 97 + 10;
+        }
+    }
+    return result;
+};
+
+const parseDecColorNumSafe = (c: string | undefined, expectDecimal: boolean): number => {
+    if (!c) {
+        return 0;
+    }
+    const isPercentage = c.endsWith("%");
+    if (isPercentage) {
+        expectDecimal = false;
+        c = c.substring(0, c.length - 1);
+    }
+    const result = parseFloat(c);
+    if (Number.isNaN(result) || !Number.isFinite(result) || result <= 0) {
+        return 0;
+    }
+    if (expectDecimal) {
+        return Math.round(Math.min(1, result) * 255);
+    }
+    const value = isPercentage ? (result * 255) / 100 : result;
+    return Math.min(255, Math.round(value));
+};
+
 if (import.meta.vitest) {
     const { describe, it, expect } = import.meta.vitest;
     // w x h image with pixel value = y * 100 + x + 1
     const make = (w: number, h: number) =>
-        new RgbaArray(w, Uint32Array.from({ length: w * h }, (_, i) => Math.floor(i / w) * 100 + (i % w) + 1));
+        new RgbaArray(
+            w,
+            Uint32Array.from({ length: w * h }, (_, i) => Math.floor(i / w) * 100 + (i % w) + 1),
+        );
     const rows = (a: RgbaArray) =>
-        Array.from({ length: a.height }, (_, y) => Array.from(a.data.subarray(y * a.width, (y + 1) * a.width)));
+        Array.from({ length: a.height }, (_, y) =>
+            Array.from(a.data.subarray(y * a.width, (y + 1) * a.width)),
+        );
 
     describe("RgbaArray.drawData", () => {
         it("copies a rect", () => {
@@ -120,6 +266,49 @@ if (import.meta.vitest) {
             const a = make(3, 1);
             a.drawData(a, 0, 0, 1, 0, 2, 1);
             expect(rows(a)).toEqual([[1, 1, 2]]);
+        });
+    });
+
+    describe("parseDecColorNumSafe", () => {
+        it.each([
+            // missing or invalid
+            [undefined, false, 0],
+            ["", false, 0],
+            ["%", false, 0],
+            ["abc", false, 0],
+            ["NaN", false, 0],
+            ["Infinity", false, 0],
+            // 0-255
+            ["0", false, 0],
+            ["1", false, 1],
+            ["127.5", false, 128],
+            ["255", false, 255],
+            // out of range
+            ["-1", false, 0],
+            ["255.5", false, 255],
+            ["300", false, 255],
+            // 0-1 decimal
+            ["0", true, 0],
+            ["0.5", true, 128],
+            [".5", true, 128],
+            ["1", true, 255],
+            ["-0.5", true, 0],
+            // decimal above 1 is clamped to 1
+            ["1.5", true, 255],
+            ["2", true, 255],
+            ["255", true, 255],
+            // percentage, regardless of expectDecimal
+            ["0%", false, 0],
+            ["50%", false, 128],
+            ["100%", false, 255],
+            ["150%", false, 255],
+            ["-10%", false, 0],
+            ["0.5%", true, 1],
+            ["1%", true, 3],
+            ["50%", true, 128],
+            ["100%", true, 255],
+        ])("parses %j (expectDecimal=%j) as %j", (input, expectDecimal, expected) => {
+            expect(parseDecColorNumSafe(input, expectDecimal)).toBe(expected);
         });
     });
 }

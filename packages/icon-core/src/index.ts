@@ -2,7 +2,6 @@ import fs from "node:fs";
 import { pngDecode, pngEncode } from "./codec/png.ts";
 import { nibFromRgba, Nibs, nibToRgba } from "./codec/nib.ts";
 
-
 const main = () => {
     const originalBuf = fs.readFileSync("../../img/icons/rune/ascend.png");
     console.log("Original Size: " + originalBuf.length);
@@ -48,6 +47,5 @@ const main = () => {
 
     console.log("Rendered Size: " + png2.val.length);
     fs.writeFileSync("test.png", png2.val);
-
-}
+};
 main();
