@@ -1,0 +1,22 @@
+{
+    "circle": {
+        "tags": [],
+        "nibBase64String": "AQAA8P8AEAADHgAF/uDjX/7wPwDgCEAOAg7wDU/v4v8FAA7wCSAOBM7w8k7+v+D3fuAML+/l3/D0Pv4BH+8MACAAwADlAM4AUPVeDn/v5xAOAA0AQADQAOMA3gAw8z4Of+/hcA4Ad3cOAAAAAAA="
+    },
+    "minus": {
+        "tags": [],
+        "nibBase64String": "AQAA0AAA8AgAAXDgAwA+ADAA4F8A4ACfAOAEPvM+DgPwM+/jwAAAAgAIAC7gDABV7+Xw914O4wAA"
+    },
+    "plus": {
+        "tags": [],
+        "nibBase64String": "AQAA8L8BcOAAcADgPwDgCAAu4ACf9V4O4F8A4ACfAOAEjvM+DuAB8B/v817v4cAAAAIACAAu4AwAVe/l8PdeDuMA0AAABAAJAE7gDQAz7+Pw914O4wAAAAA="
+    },
+    "square": {
+        "tags": [],
+        "nibBase64String": "AQAA8P8BAD4A4AUADvAzAOAAXwUADvAf4Ade5Q8/4w9/5w/PAAAMAAgAXg5V7+VQVe/lAAANANAAkADg4zDzPg4z8z4OAHD3914O43AOAAAAAA=="
+    },
+    "triangle": {
+        "tags": [],
+        "nibBase64String": "AQAA8B8AEAAF/ghQ4OAA8OD1Xv7wDFAO4A8ADwBe4OUfAAXO8ODl/wFf/l/v5QAP/vVe4PQ+/gRf7wIAIADAAOUA3gAADQAJAE7gAw8+Aw8OAHdf7+UQDgAAAAAA"
+    }
+}

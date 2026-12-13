@@ -4,6 +4,7 @@ minimumReleaseAgeExclude:
 packages:
   - packages/app-browser
   - packages/app-core
+  - packages/icon-assets
   - packages/icon-core
 
 
@@ -20,3 +21,4 @@ catalog:
   zustand: ^5.0.0
   '@types/react-dom': ^19.3.0
   '@types/react': ^19.3.3
+  '@uidotdev/usehooks': ^2.4.1

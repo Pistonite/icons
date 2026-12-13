@@ -1,8 +1,9 @@
 
 export interface PistconLibraryData {
-    builtinColors: Record<string, PistconColor>,
-    builtinPalattes: Record<string, string[]>,
-    builtinIcons: Record<string, PistconIconData[]>,
+    builtinColors: PistconColorData[],
+    builtinPalettes: { name: string, colors: string[]}[],
+    builtinIcons: Record<string, PistconIconData>,
+    builtinModifiers: Record<string, PistconIconData>,
 
 }
 
@@ -27,6 +28,15 @@ export interface PistconPalette {
     // 5 - reserved (may be used by some icons)
     // 6 - modifier color
     data: (PistconColor|undefined|null)[];
+}
+
+/**
+ * A color definition data. The colors are in hex
+ */
+export interface PistconColorData {
+    name: string;
+    outline: string;
+    fill: string;
 }
 
 /**

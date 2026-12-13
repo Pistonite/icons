@@ -15,6 +15,7 @@
         "@pistonite/celera": "catalog:",
         "@fluentui/react-components": "catalog:",
         "@fluentui/react-icons": "catalog:",
+        "@uidotdev/usehooks": "catalog:",
         "pistcon-core": "workspace:*",
         "zustand": "catalog:"
     },

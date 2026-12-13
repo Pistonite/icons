@@ -5,9 +5,11 @@ import {
     galeFlexStyles,
     galePadStyles,
     useDisplayMode as pureUseDisplayMode,
+    galeLayoutStyles,
 } from "@pistonite/celera";
 
 const PROJECT_STYLES = galeStyles({
+    ...galeLayoutStyles,
     ...galeFlexStyles,
     ...galeGapStyles([4], {}),
     ...galePadStyles([4, 8], {}),

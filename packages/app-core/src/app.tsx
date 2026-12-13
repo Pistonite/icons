@@ -1,11 +1,13 @@
 import { Header } from "#surface/header";
-import { useGlobalStore } from "#store";
+import { usePageType } from "#store";
+import { useStyleEngine } from "#ui";
 
 export const App: React.FC = () => {
-    const page = useGlobalStore((x) => x.page);
+    const m = useStyleEngine();
+    const page = usePageType();
 
     return (
-        <div>
+        <div className={m("wh-100v")}>
             <Header />
             {page === "browse" && <BrowsePage />}
             {page === "maker" && <MakerPage />}

@@ -194,6 +194,9 @@ catalogs:
     '@types/react-dom':
       specifier: ^19.3.0
       version: 19.3.0
+    '@uidotdev/usehooks':
+      specifier: ^2.4.1
+      version: 2.4.1
     fast-png:
       specifier: ^8.0.0
       version: 8.0.0
@@ -260,6 +263,9 @@ importers:
       '@pistonite/pure':
         specifier: 'catalog:'
         version: 0.29.11
+      '@uidotdev/usehooks':
+        specifier: 'catalog:'
+        version: 2.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pistcon-core:
         specifier: workspace:*
         version: link:../icon-core
@@ -282,6 +288,18 @@ importers:
       mono-dev:
         specifier: 'catalog:'
         version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+
+  packages/icon-assets:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      mono-dev:
+        specifier: 'catalog:'
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+      pistcon-core:
+        specifier: 'workspace:'
+        version: link:../icon-core
 
   packages/icon-core:
     dependencies:
@@ -1615,6 +1633,13 @@ packages:
     resolution: {integrity: sha512-oUGp+Rep/hqMhPunyinsALUwSlzHINSxitifPiSaeqoKOKD2OlR9NE3TaPqwsl4NlGslsOSUXI1JotWQzpYCPg==}
     engines: {node: '>=16.20.0'}
     hasBin: true
+
+  '@uidotdev/usehooks@2.4.1':
+    resolution: {integrity: sha512-1I+RwWyS+kdv3Mv0Vmc+p0dPYH0DTRAo04HLyXReYBL9AeseDWUJyi4THuksBJcu9F0Pih69Ak150VDnqbVnXg==}
+    engines: {node: '>=16'}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
 
   '@vitejs/plugin-react@6.3.1':
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
@@ -4574,6 +4599,11 @@ snapshots:
       '@typescript/native-preview-linux-x64': 7.0.0-dev.20260707.2
       '@typescript/native-preview-win32-arm64': 7.0.0-dev.20260707.2
       '@typescript/native-preview-win32-x64': 7.0.0-dev.20260707.2
+
+  '@uidotdev/usehooks@2.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:

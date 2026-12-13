@@ -8,7 +8,7 @@ import {
 } from "@pistonite/celera";
 
 import { useDisplayMode, useStyleEngine } from "#ui";
-import { useGlobalStore } from "#store";
+import { getNativeHost, useGlobalStore, usePageType } from "#store";
 
 import { PageTab } from "./page_tab.tsx";
 import {
@@ -33,10 +33,12 @@ const useStyles = useStyleEngine.extend<K>(styles);
 
 export const Header: React.FC = () => {
     const m = useStyles();
-    const page = useGlobalStore((x) => x.page);
-    const setPage = useGlobalStore((x) => x.setPage);
 
+    const host = getNativeHost();
+    const page = usePageType();
+    const setPage = useGlobalStore((x) => x.setPage);
     const mode = useDisplayMode();
+
 
     return (
         <div className={m("flex-row c-header")}>
@@ -50,7 +52,9 @@ export const Header: React.FC = () => {
                     <PageTab page="browse" icon={<Search24Regular />} />
                     <PageTab page="maker" icon={<Edit24Regular />} />
                     <PageTab page="customize" icon={<Color24Regular />} />
-                    <PageTab page="library" icon={<WrenchScrewdriver24Regular />} />
+                    {
+                        host.isLocalDev() && <PageTab page="library" icon={<WrenchScrewdriver24Regular />} />
+                    }
                 </TabList>
             )}
             <div className={m("flex-row gap-4")}>
