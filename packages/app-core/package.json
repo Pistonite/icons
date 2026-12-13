@@ -4,14 +4,19 @@
     "private": true,
     "pistonight/mono-dev": {
         "lib": true,
-        "oxlint": true
+        "oxlint": true,
+        "import.meta.env": {
+            "COMMIT": true,
+            "VERSION": "../../package.json"
+        }
     },
     "dependencies": {
         "@pistonite/pure": "catalog:",
         "@pistonite/celera": "catalog:",
         "@fluentui/react-components": "catalog:",
         "@fluentui/react-icons": "catalog:",
-        "pistcon-core": "workspace:*"
+        "pistcon-core": "workspace:*",
+        "zustand": "catalog:"
     },
     "peerDependencies": {
         "react": "catalog:",
@@ -25,5 +30,10 @@
     "exports": {
         ".": "./src/index.tsx"
     },
-    "imports": {}
+    "imports": {
+        "#i18n": "./src/i18n/index.ts",
+        "#store": "./src/store/index.ts",
+        "#surface/header": "./src/surface/header/index.ts",
+        "#ui": "./src/ui/index.ts"
+    }
 }

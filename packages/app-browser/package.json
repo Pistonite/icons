@@ -3,7 +3,11 @@
     "type": "module",
     "private": true,
     "pistonight/mono-dev": {
-        "oxlint": true
+        "oxlint": true,
+        "import.meta.env": {
+            "COMMIT": true,
+            "VERSION": "../../package.json"
+        }
     },
     "dependencies": {
         "@pistonite/pure": "catalog:",

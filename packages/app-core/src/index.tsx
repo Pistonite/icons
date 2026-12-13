@@ -1,17 +1,35 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { initDark, ThemeProvider } from "@pistonite/celera";
+import { initDark, initDisplayMode, ThemeProvider } from "@pistonite/celera";
 
-import { NativeHost } from "pistcon-core";
+import type { NativeHost } from "pistcon-core";
+
+import { initI18n } from "#i18n";
+import { initNativeHost } from "#store";
+import type { DisplayMode } from "#ui";
 
 import { App } from "./app.tsx";
 
-
-export const appCoreMain = async (
-    rootElement: HTMLDivElement,
-    appHost: NativeHost
-) => {
+export const appCoreMain = async (rootElement: HTMLDivElement, appHost: NativeHost) => {
     initDark({ persist: true });
+    await initI18n();
+    initDisplayMode<DisplayMode>({
+        detect: (width, height, isMobile) => {
+            if (isMobile) {
+                return "mobile";
+            }
+            return width < height * 0.8 ? "narrow" : "normal";
+        },
+    });
+
+    initNativeHost(appHost);
+
     const root = createRoot(rootElement);
-    root.render(<StrictMode><ThemeProvider><App/></ThemeProvider></StrictMode>);
-}
+    root.render(
+        <StrictMode>
+            <ThemeProvider catppuccin>
+                <App />
+            </ThemeProvider>
+        </StrictMode>,
+    );
+};
