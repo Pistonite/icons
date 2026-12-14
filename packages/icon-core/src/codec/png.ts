@@ -3,6 +3,7 @@ import { encode as pngEncodeRaw, decode as pngDecodeRaw, type DecodedPng } from 
 
 import type { PistconErr } from "#defs";
 
+import { base64Decode } from "./base64.ts";
 import { RgbaArray } from "./rgba.ts";
 
 /**
@@ -173,7 +174,10 @@ if (import.meta.vitest) {
                 expect(image.width).toBe(width);
                 expect(image.height).toBe(height);
 
-                const expectedBytes = Buffer.from(rgba, "base64");
+                const { val: expectedBytes } = base64Decode(rgba);
+                if (!expectedBytes) {
+                    throw new Error(`bad expected data for ${fileName}`);
+                }
                 const expected = new Uint32Array(
                     expectedBytes.buffer,
                     expectedBytes.byteOffset,
