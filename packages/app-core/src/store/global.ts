@@ -1,6 +1,7 @@
 import { isMobile } from "@pistonite/celera";
-import type { NativeHost } from "pistcon-core";
 import { create } from "zustand";
+
+import type { NativeHost } from "pistcon-core";
 
 if (import.meta.env.DEV) {
     // oxlint-disable-next-line typescript/no-explicit-any
@@ -18,7 +19,7 @@ export interface GlobalStore {
     page: PageType;
     setPage: (page: unknown) => void;
 }
-const validatePage = (page: unknown,): PageType => {
+const validatePage = (page: unknown): PageType => {
     if (isMobile() || !PAGES.includes(page as PageType)) {
         page = "browse";
     }
@@ -26,7 +27,9 @@ const validatePage = (page: unknown,): PageType => {
 };
 
 export const useGlobalStore = create<GlobalStore>()((set) => {
-    const page = validatePage(location.hash.startsWith("#") ? location.hash.substring(1) : location.hash);
+    const page = validatePage(
+        location.hash.startsWith("#") ? location.hash.substring(1) : location.hash,
+    );
     if (location.hash !== "#" + page) {
         location.hash = "#" + page;
     }
@@ -51,5 +54,5 @@ export const getNativeHost = (): NativeHost => {
 export const usePageType = (): PageType => {
     const storePage = useGlobalStore((x) => x.page);
     const host = getNativeHost();
-    return (storePage === "library" && !host.isLocalDev())? "browse" : storePage;
-}
+    return storePage === "library" && !host.isLocalDev() ? "browse" : storePage;
+};

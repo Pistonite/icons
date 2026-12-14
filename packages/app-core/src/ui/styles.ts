@@ -1,3 +1,4 @@
+import { tokens } from "@fluentui/react-components";
 import {
     gale,
     galeStyles,
@@ -6,15 +7,20 @@ import {
     galePadStyles,
     useDisplayMode as pureUseDisplayMode,
     galeLayoutStyles,
+    galeColorStyles,
+    galeOStyles,
 } from "@pistonite/celera";
 
 const PROJECT_STYLES = galeStyles({
     ...galeLayoutStyles,
     ...galeFlexStyles,
+    ...galeOStyles,
     ...galeGapStyles([4], {}),
     ...galePadStyles([4, 8], {}),
-    test: {},
-    test1: {},
+    ...galeColorStyles({
+        toolbar1: tokens.colorNeutralBackground3,
+        toolbar2: tokens.colorNeutralBackground2,
+    }),
 });
 type G = {} & keyof typeof PROJECT_STYLES;
 export const useStyleEngine = gale<G>(PROJECT_STYLES);

@@ -3,7 +3,6 @@
     "type": "module",
     "private": true,
     "pistonight/mono-dev": {
-        "lib": true,
         "oxlint": true,
         "import.meta.env": {
             "COMMIT": true,
@@ -17,6 +16,7 @@
         "@fluentui/react-icons": "catalog:",
         "@uidotdev/usehooks": "catalog:",
         "pistcon-core": "workspace:*",
+        "react-colorful": "catalog:",
         "zustand": "catalog:"
     },
     "peerDependencies": {
@@ -26,6 +26,7 @@
     "devDependencies": {
         "mono-dev": "catalog:",
         "@types/react": "catalog:",
+        "@types/node": "catalog:",
         "@types/react-dom": "catalog:"
     },
     "exports": {
@@ -34,7 +35,8 @@
     "imports": {
         "#i18n": "./src/i18n/index.ts",
         "#store": "./src/store/index.ts",
-        "#surface/header": "./src/surface/header/index.ts",
+        "#surface/header": "./src/surface/header/index.tsx",
+        "#surface/library_page": "./src/surface/library_page/index.tsx",
         "#ui": "./src/ui/index.ts"
     }
 }

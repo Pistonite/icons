@@ -1,0 +1,32 @@
+import { tokens } from "@fluentui/react-components";
+import { type GaleLocalKey, galeStyles } from "@pistonite/celera";
+
+import { useStyleEngine } from "./styles.ts";
+import { rgbaToHex } from "pistcon-core";
+
+export interface ColorCubeProps {
+    /** 0xAABBGGRR to display */
+    rgba: number;
+}
+
+const styles = galeStyles({
+    cube: {
+        display: "inline-block",
+        border: `1px solid ${tokens.colorNeutralForeground1}`,
+        width: "16px",
+        height: "16px",
+    },
+});
+type K = {} & GaleLocalKey<keyof typeof styles>;
+const useStyles = useStyleEngine.extend<K>(styles);
+
+/** A cube indicating a color */
+export const ColorCube: React.FC<ColorCubeProps> = ({ rgba }) => {
+    const m = useStyles();
+    const cssColor = "#" + rgbaToHex(rgba);
+    return (
+        <span aria-hidden className={m("c-cube")} style={{ backgroundColor: cssColor }}>
+            {"\u{00A0}"}
+        </span>
+    );
+};

@@ -21,6 +21,8 @@ export interface PistconIconData {
 }
 
 export interface PistconLibraryConfig {
+    version: number,
+    sha256: string,
     configJson: {
         colors: PistconColorConfig[];
         palettes: PistconPaletteConfig[];
@@ -29,7 +31,12 @@ export interface PistconLibraryConfig {
     modifiersJson: Record<string, PistconIconConfig>;
 }
 
+const CONFIG_VERSION = 1;
+
 export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary, PistconErr> => {
+    if (config?.version !== CONFIG_VERSION) {
+        return { err: "config_old_version" }
+    }
     const { configJson, iconsJson, modifiersJson } = config;
     const colorRegistry: Record<string, PistconColor> = {};
     for (const colorConfig of configJson.colors) {

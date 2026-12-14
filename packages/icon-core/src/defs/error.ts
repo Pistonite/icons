@@ -1,6 +1,11 @@
 /** Error codes; Please arange from top to bottom (high level to low level) */
 export type PistconErr =
+    // network errors
+    | "net_request_failed"
+    | "net_bad_response"
     // config errors
+    | "config_old_version"
+    | "config_bad_format"
     | "config_bad_color_length"
     | "config_bad_color_name"
     // codec/png errors

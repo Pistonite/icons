@@ -12,10 +12,16 @@ export interface NativeHost {
     /** Check if host is running in local development */
     isLocalDev(): boolean;
 
-    /** Load the icon builtin library data */
-    loadIconLibrary(): Promise<Result<PistconLibraryConfig, PistconErr>>;
+    /** Load the icon builtin library data from cache (i.e. fast) */
+    loadIconLibraryConfigCached(): Promise<PistconLibraryConfig | undefined>;
+    /** Load the icon builtin library data (i.e. slow) */
+    loadIconLibraryConfig(signal: AbortSignal): Promise<Result<PistconLibraryConfig, PistconErr>>;
+    /** Load the icon builtin library hash */
+    loadIconLibraryConfigHash(): Promise<string>;
+    /** Save the loaded icon library to cache */
+    saveIconLibraryConfigCached(config: PistconLibraryConfig): Promise<void>;
     /** Save the icon builtin library data (only called in local development mode) */
-    saveIconLibrary(): Promise<void>;
+    saveIconLibraryConfig(config: PistconLibraryConfig): Promise<void>;
 
     // TODO: config API
     // loadConfig()

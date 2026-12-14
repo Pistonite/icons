@@ -4,3 +4,8 @@ tab.browse: Browse
 tab.maker: Maker
 tab.customize: Customize
 tab.library: Library (dev-only)
+
+library.colors: Colors
+library.palettes: Palettes
+library.icons: Icons
+library.modifiers: Modifiers

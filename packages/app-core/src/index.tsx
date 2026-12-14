@@ -9,8 +9,9 @@ import { initNativeHost } from "#store";
 import type { DisplayMode } from "#ui";
 
 import { App } from "./app.tsx";
+import { initLibraryStore } from "./store/library.ts";
 
-export const appCoreMain = async (rootElement: HTMLDivElement, appHost: NativeHost) => {
+export const appCoreMain = async (rootElement: HTMLDivElement, host: NativeHost) => {
     initDark({ persist: true });
     await initI18n();
     initDisplayMode<DisplayMode>({
@@ -22,7 +23,9 @@ export const appCoreMain = async (rootElement: HTMLDivElement, appHost: NativeHo
         },
     });
 
-    initNativeHost(appHost);
+    initNativeHost(host);
+
+    const libraryPromise = initLibraryStore(host);
 
     const root = createRoot(rootElement);
     root.render(
@@ -32,4 +35,7 @@ export const appCoreMain = async (rootElement: HTMLDivElement, appHost: NativeHo
             </ThemeProvider>
         </StrictMode>,
     );
+
+    const libraryResult = await libraryPromise;
+    console.log(libraryResult);
 };

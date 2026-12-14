@@ -91,11 +91,15 @@ export const rgbaToHex = (rgba: number, alwaysIncludeAlpha: boolean = false): st
     const g = (rgba >> 8) & 0xff;
     const b = (rgba >> 16) & 0xff;
     // these are lowercase per ECMA spec
-    const rHex = r.toString(16);
-    const gHex = g.toString(16);
-    const bHex = b.toString(16);
+    let rHex = r.toString(16);
+    if (r < 16) rHex = "0" + rHex;
+    let gHex = g.toString(16);
+    if (g < 16) gHex = "0" + gHex;
+    let bHex = b.toString(16);
+    if (b < 16) bHex = "0" + bHex;
     if (a !== 255 || alwaysIncludeAlpha) {
-        const aHex = a.toString(16);
+        let aHex = a.toString(16);
+        if (a < 16) aHex = "0" + aHex;
         return `${rHex}${gHex}${bHex}${aHex}`;
     }
     return `${rHex}${gHex}${bHex}`;
@@ -241,8 +245,7 @@ const parseHexIntSafe = (c: string | undefined, strict: boolean): number => {
             // a-f
             result *= 16;
             result += code - 97 + 10;
-        }
-        if (strict) {
+        } else if (strict) {
             throw new Error();
         }
     }
@@ -334,6 +337,19 @@ if (import.meta.vitest) {
         });
     });
 
+    describe("rgbaFromCssStrict", () => {
+        it.each([
+            ["#69a2d5", 0xffd5a269],
+            ["#C1FEFE", 0xfffefec1],
+            ["#123", 0xff332211],
+        ])("parses %j", (input, expected) => {
+            expect(rgbaFromCssStrict(input)).toEqual({ val: expected });
+        });
+        it.each(["#12345g", "#xyz"])("rejects %j", (input) => {
+            expect(rgbaFromCssStrict(input)).toEqual({ err: "rgba_bad_css_hex_digit" });
+        });
+    });
+
     describe("rgbaFromCss", () => {
         // expected values are 0xAABBGGRR
         it.each([
@@ -357,6 +373,7 @@ if (import.meta.vitest) {
             // zero alpha is always fully transparent black
             ["#1230", 0],
             ["#12345600", 0],
+            ["#d93600", 0xff0036d9],
             ["rgba(1, 2, 3, 0)", 0],
             // rgb/rgba, alpha defaults to opaque
             ["rgb(1, 2, 3)", 0xff030201],
