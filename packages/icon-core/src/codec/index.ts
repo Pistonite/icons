@@ -1,10 +1,10 @@
 /**
- * Custom image codec
+ * Image codec handling
  *
  * @module
  */
 
-export * from "./defs.ts";
+export * from "./base64.ts";
 export * from "./nib.ts";
 export * from "./png.ts";
 export * from "./rgba.ts";

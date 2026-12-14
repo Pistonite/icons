@@ -18,6 +18,8 @@
         ".": "./src/index.ts"
     },
     "imports": {
-        "#codec": "./src/codec/index.ts"
+        "#codec": "./src/codec/index.ts",
+        "#config": "./src/config/index.ts",
+        "#defs": "./src/defs/index.ts"
     }
 }

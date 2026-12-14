@@ -202,7 +202,7 @@ catalogs:
       version: 8.0.0
     mono-dev:
       specifier: github:Pistonight/mono-dev#dist
-      version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56
+      version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f
     react:
       specifier: ^19.3.1
       version: 19.3.1
@@ -219,7 +219,7 @@ importers:
     dependencies:
       mono-dev:
         specifier: 'catalog:'
-        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
 
   packages/app-browser:
     dependencies:
@@ -247,7 +247,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       mono-dev:
         specifier: 'catalog:'
-        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
 
   packages/app-core:
     dependencies:
@@ -287,7 +287,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       mono-dev:
         specifier: 'catalog:'
-        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
 
   packages/icon-assets:
     devDependencies:
@@ -296,7 +296,7 @@ importers:
         version: 26.6.12
       mono-dev:
         specifier: 'catalog:'
-        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
       pistcon-core:
         specifier: 'workspace:'
         version: link:../icon-core
@@ -315,7 +315,7 @@ importers:
         version: 26.6.12
       mono-dev:
         specifier: 'catalog:'
-        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+        version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
 
 packages:
 
@@ -1729,9 +1729,6 @@ packages:
     resolution: {integrity: sha512-DjR9rgAOMQn9TrUHzijJUtvoKviDRvFxuIyqZrubxHqRpQN9OzfXrrLivm7xb3q8oJSKsiuBor4bAS2wafLnVQ==}
     engines: {node: '>=18.20'}
 
-  boolbase@1.0.0:
-    resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
-
   brace-expansion@5.1.4:
     resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
     engines: {node: 20 || >=22}
@@ -1751,26 +1748,12 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
-  cheerio-select@2.1.0:
-    resolution: {integrity: sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==}
-
-  cheerio@1.2.0:
-    resolution: {integrity: sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==}
-    engines: {node: '>=20.18.1'}
-
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
-
-  css-select@5.2.2:
-    resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
-
-  css-what@6.2.2:
-    resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
-    engines: {node: '>= 6'}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -1805,19 +1788,6 @@ packages:
   dettle@1.0.5:
     resolution: {integrity: sha512-ZVyjhAJ7sCe1PNXEGveObOH9AC8QvMga3HJIghHawtG7mE4K5pW9nz/vDGAr/U7a3LWgdOzEE7ac9MURnyfaTA==}
 
-  dom-serializer@2.0.0:
-    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
-
-  domelementtype@2.3.0:
-    resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
-
-  domhandler@5.0.3:
-    resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
-    engines: {node: '>= 4'}
-
-  domutils@3.2.2:
-    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
-
   electron-to-chromium@1.5.505:
     resolution: {integrity: sha512-kxiBs+FZMQyYMRjM1JMxwC374KRfarCiFnNSlCkFPEUqFOn2oDc8l3Nq2fEEkCuZ/L67GLJiPlVJkcGQcmnCEQ==}
 
@@ -1838,19 +1808,8 @@ packages:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
     engines: {node: '>=14'}
 
-  encoding-sniffer@0.2.1:
-    resolution: {integrity: sha512-5gvq20T6vfpekVtqrYQsSCFZ1wEg5+wW0/QaZMWkFr6BqD3NfKs0rLCx4rrVlSWJeZb5NBJgVLswK/w2MWU+Gw==}
-
   entities@4.5.0:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
-    engines: {node: '>=0.12'}
-
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
-    engines: {node: '>=0.12'}
-
-  entities@7.0.1:
-    resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
     engines: {node: '>=0.12'}
 
   entities@9.0.0:
@@ -1980,9 +1939,6 @@ packages:
   flatted@3.6.1:
     resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
-  flexsearch@0.8.212:
-    resolution: {integrity: sha512-wSyJr1GUWoOOIISRu+X2IXiOcVfg9qqBRyCPRUdLMIGJqPzMo+jMRlvE83t14v1j0dRMEaBbER/adQjp6Du2pw==}
-
   flru@1.0.2:
     resolution: {integrity: sha512-kWyh8ADvHBFz6ua5xYOPnUroZTT/bwWfrCeL0Wj1dzG4/YOmOcfJ99W8dOVyyynJN35rZ9aCOtHChqQovV7yog==}
     engines: {node: '>=6'}
@@ -2039,9 +1995,6 @@ packages:
   html-parse-stringify@4.0.1:
     resolution: {integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==}
 
-  htmlparser2@10.1.0:
-    resolution: {integrity: sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==}
-
   i18next@27.2.12:
     resolution: {integrity: sha512-4jpNA4vesbGXIvhT4Y6DjdjhrqLFGIzFdFbg5KiOtkFk33dHRcllrfb5bJHLSK2ZSOFIhfqAYZtBZJ2MaEQrnw==}
     engines: {node: '>=22'}
@@ -2050,10 +2003,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  iconv-lite@0.6.3:
-    resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
-    engines: {node: '>=0.10.0'}
 
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
@@ -2278,9 +2227,9 @@ packages:
     resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
     engines: {node: 20 || >=22}
 
-  mono-dev@https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56:
-    resolution: {gitHosted: true, integrity: sha512-cyve3Py+pQ3UHrd+YSZb2hI0XlFOrs4w8Rt5N0TQT8qm1udnlxNJtWsV71RDOqw8CRm2fg1MluDQ7nmTczxXRw==, tarball: https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56}
-    version: 0.5.5
+  mono-dev@https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f:
+    resolution: {gitHosted: true, integrity: sha512-5569FrTT/SpL4D+/1BiE2co44VQqt52XQg89GCd9hl4phxd9MtfwDYcChVwLeZa73S/n4X1hLIpA7O7MUfjl9w==, tarball: https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f}
+    version: 0.5.9
     hasBin: true
 
   ms@2.1.3:
@@ -2303,9 +2252,6 @@ packages:
   node-releases@2.0.69:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
-
-  nth-check@2.1.1:
-    resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
   obug@3.0.0:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
@@ -2340,17 +2286,8 @@ packages:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
 
-  parse5-htmlparser2-tree-adapter@7.1.0:
-    resolution: {integrity: sha512-ruw5xyKs6lrpo9x9rCZqZZnIUntICjQAd0Wsmp396Ul9lN/h+ifgVV1x1gZHi8euej6wTfpqX8j+BFQxF0NS/g==}
-
-  parse5-parser-stream@7.1.2:
-    resolution: {integrity: sha512-JyeQc9iwFLn5TbvvqACIF/VXG6abODeB3Fwmv/TGdLk2LfbWkaySGY72at4+Ty7EkPZj854u4CrICqNk2qIbow==}
-
   parse5-parser-stream@8.1.1:
     resolution: {integrity: sha512-hMcVbbUJcQmP8rURWUdYrT1flRiBiBVjq/RYGguJpDUgIXSqdYKlE0CxthmdMWoSlBAuL5bUBa73g0pttSy7Hw==}
-
-  parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
   parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
@@ -2438,9 +2375,6 @@ packages:
   rtl-css-js@1.16.1:
     resolution: {integrity: sha512-lRQgou1mu19e+Ya0LsTvKrVJ5TYUbqCVPAiImX3UfLTenarvPUl1QFdvu5Z3PYmHT9RCcwIfbjRQBntExyj3Zg==}
 
-  safer-buffer@2.1.2:
-    resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
-
   saxes@6.0.0:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
@@ -2464,10 +2398,6 @@ packages:
   shebang-regex@3.0.0:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
-
-  slug@11.0.1:
-    resolution: {integrity: sha512-VrM060OM/E7rdLQSnp6JHrzFfJFmqQBp0+TMhZStnEB8PfNliaZ9UWYjTHGHLUFVJorZ8TjVd/aKvIxHWU2O7g==}
-    hasBin: true
 
   smol-toml@1.9.1:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
@@ -2574,11 +2504,6 @@ packages:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
 
-  typedoc-theme-oxide@0.3.0:
-    resolution: {integrity: sha512-K16JtPvyF4DJS2wH5xgumnUDlgEW5bzB4uBSxBM18gBvFCsTdYD713vSzTXvZdPe19a3HEnjXc0wZ1cYqshGeA==}
-    peerDependencies:
-      typedoc: ^0.28.4
-
   typedoc@0.28.20:
     resolution: {integrity: sha512-uSKqkh8Cr48vllnEy+jdaAgOeR6Y+QCBW7usgUsKj7gJEfR7stw9U/fE49LBnj2tPRKPY0c0EBJSWe9Appmplg==}
     engines: {node: '>= 18', pnpm: '>= 10'}
@@ -2603,10 +2528,6 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
-
-  undici@7.30.5:
-    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
-    engines: {node: '>=20.18.1'}
 
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
@@ -2729,15 +2650,6 @@ packages:
 
   webworker-shim@1.1.4:
     resolution: {integrity: sha512-W/40L5W6ZQyGhYr3hJ7N/2SjdK5OdFtnYm94j6xlRyjckegXnIGwz0EdxdkQx6VGTglJjK8mqBhMz3fd3AY4bg==}
-
-  whatwg-encoding@3.1.1:
-    resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
-    engines: {node: '>=18'}
-    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
-
-  whatwg-mimetype@4.0.0:
-    resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
-    engines: {node: '>=18'}
 
   whatwg-mimetype@5.0.0:
     resolution: {integrity: sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw==}
@@ -4674,8 +4586,6 @@ snapshots:
 
   binary-extensions@3.2.0: {}
 
-  boolbase@1.0.0: {}
-
   brace-expansion@5.1.4:
     dependencies:
       balanced-match: 4.0.4
@@ -4700,29 +4610,6 @@ snapshots:
 
   chai@6.3.0: {}
 
-  cheerio-select@2.1.0:
-    dependencies:
-      boolbase: 1.0.0
-      css-select: 5.2.2
-      css-what: 6.2.2
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-
-  cheerio@1.2.0:
-    dependencies:
-      cheerio-select: 2.1.0
-      dom-serializer: 2.0.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      encoding-sniffer: 0.2.1
-      htmlparser2: 10.1.0
-      parse5: 7.3.0
-      parse5-htmlparser2-tree-adapter: 7.1.0
-      parse5-parser-stream: 7.1.2
-      undici: 7.30.5
-      whatwg-mimetype: 4.0.0
-
   convert-source-map@2.0.0: {}
 
   cross-spawn@7.1.2:
@@ -4730,16 +4617,6 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
-
-  css-select@5.2.2:
-    dependencies:
-      boolbase: 1.0.0
-      css-what: 6.2.2
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      nth-check: 2.1.1
-
-  css-what@6.2.2: {}
 
   csstype@3.2.4: {}
 
@@ -4764,24 +4641,6 @@ snapshots:
 
   dettle@1.0.5: {}
 
-  dom-serializer@2.0.0:
-    dependencies:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      entities: 4.5.0
-
-  domelementtype@2.3.0: {}
-
-  domhandler@5.0.3:
-    dependencies:
-      domelementtype: 2.3.0
-
-  domutils@3.2.2:
-    dependencies:
-      dom-serializer: 2.0.0
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-
   electron-to-chromium@1.5.505: {}
 
   embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0):
@@ -4796,16 +4655,7 @@ snapshots:
 
   empathic@2.1.0: {}
 
-  encoding-sniffer@0.2.1:
-    dependencies:
-      iconv-lite: 0.6.3
-      whatwg-encoding: 3.1.1
-
   entities@4.5.0: {}
-
-  entities@6.0.1: {}
-
-  entities@7.0.1: {}
 
   entities@9.0.0: {}
 
@@ -4951,8 +4801,6 @@ snapshots:
 
   flatted@3.6.1: {}
 
-  flexsearch@0.8.212: {}
-
   flru@1.0.2: {}
 
   fsevents@2.3.3:
@@ -4998,20 +4846,9 @@ snapshots:
 
   html-parse-stringify@4.0.1: {}
 
-  htmlparser2@10.1.0:
-    dependencies:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      entities: 7.0.1
-
   i18next@27.2.12(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
-
-  iconv-lite@0.6.3:
-    dependencies:
-      safer-buffer: 2.1.2
 
   ignore@5.3.2: {}
 
@@ -5203,7 +5040,7 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
 
-  mono-dev@https://codeload.github.com/Pistonight/mono-dev/tar.gz/0fb7c145b0df29dad20ea4779b6f59dfd2aefe56(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1):
+  mono-dev@https://codeload.github.com/Pistonight/mono-dev/tar.gz/c651793fee36db3bd8fb5ea0afe3d8bc4273687f(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1):
     dependencies:
       '@babel/core': 8.1.5
       '@eslint/js': 10.0.1(eslint@10.16.0)
@@ -5221,7 +5058,6 @@ snapshots:
       oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint: 7.0.2009
       typedoc: 0.28.20(typescript@6.0.3)
-      typedoc-theme-oxide: 0.3.0(typedoc@0.28.20(typescript@6.0.3))
       typescript: 6.0.3
       typescript-eslint: 8.75.0(eslint@10.16.0)(typescript@6.0.3)
       vite: 8.4.2(@types/node@26.6.12)(yaml@2.9.1)
@@ -5271,10 +5107,6 @@ snapshots:
   natural-compare@1.4.0: {}
 
   node-releases@2.0.69: {}
-
-  nth-check@2.1.1:
-    dependencies:
-      boolbase: 1.0.0
 
   obug@3.0.0: {}
 
@@ -5327,22 +5159,9 @@ snapshots:
     dependencies:
       p-limit: 3.1.0
 
-  parse5-htmlparser2-tree-adapter@7.1.0:
-    dependencies:
-      domhandler: 5.0.3
-      parse5: 7.3.0
-
-  parse5-parser-stream@7.1.2:
-    dependencies:
-      parse5: 7.3.0
-
   parse5-parser-stream@8.1.1:
     dependencies:
       parse5: 8.1.1
-
-  parse5@7.3.0:
-    dependencies:
-      entities: 6.0.1
 
   parse5@8.1.1:
     dependencies:
@@ -5429,8 +5248,6 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.17
 
-  safer-buffer@2.1.2: {}
-
   saxes@6.0.0:
     dependencies:
       xmlchars: 2.2.0
@@ -5446,8 +5263,6 @@ snapshots:
       shebang-regex: 3.0.0
 
   shebang-regex@3.0.0: {}
-
-  slug@11.0.1: {}
 
   smol-toml@1.9.1: {}
 
@@ -5566,13 +5381,6 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
 
-  typedoc-theme-oxide@0.3.0(typedoc@0.28.20(typescript@6.0.3)):
-    dependencies:
-      cheerio: 1.2.0
-      flexsearch: 0.8.212
-      slug: 11.0.1
-      typedoc: 0.28.20(typescript@6.0.3)
-
   typedoc@0.28.20(typescript@6.0.3):
     dependencies:
       '@gerrit0/mini-shiki': 3.23.0
@@ -5599,8 +5407,6 @@ snapshots:
   uc.micro@2.1.0: {}
 
   undici-types@8.9.0: {}
-
-  undici@7.30.5: {}
 
   undici@8.14.1: {}
 
@@ -5666,12 +5472,6 @@ snapshots:
   webidl-conversions@8.0.1: {}
 
   webworker-shim@1.1.4: {}
-
-  whatwg-encoding@3.1.1:
-    dependencies:
-      iconv-lite: 0.6.3
-
-  whatwg-mimetype@4.0.0: {}
 
   whatwg-mimetype@5.0.0: {}
 

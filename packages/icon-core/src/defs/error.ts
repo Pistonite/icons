@@ -1,0 +1,28 @@
+/** Error codes; Please arange from top to bottom (high level to low level) */
+export type PistconErr =
+    // config errors
+    | "config_bad_color_length"
+    | "config_bad_color_name"
+    // codec/png errors
+    | "png_decode_error"
+    | "png_encode_error"
+    | "png_size_too_big"
+    | "png_decode_unsupported_bitdepth"
+    | "png_decode_unsupported_channels"
+    | "png_decode_invalid_palette"
+    // codec/nib errors
+    | "nib_bad_palette"
+    | "nib_bad_dimension"
+    | "nib_bad_control"
+    | "nib_bad_data"
+    // codec/rgba errors
+    | "rgba_empty_css"
+    | "rgba_bad_css_hex"
+    | "rgba_bad_css_hex_digit"
+    | "rgba_bad_css_func"
+    | "rgba_bad_css_func_expr"
+    | "rgba_bad_css_decimal"
+    // codec/base64 errors
+    | "base64_decode"
+    | "base64_encode"
+    | "unknown";

@@ -1,7 +1,8 @@
 import type { Result } from "@pistonite/pure/result";
 import { encode as pngEncodeRaw, decode as pngDecodeRaw, type DecodedPng } from "fast-png";
 
-import type { PistconErr } from "../error.ts";
+import type { PistconErr } from "#defs";
+
 import { RgbaArray } from "./rgba.ts";
 
 /**
