@@ -3,6 +3,7 @@
     "type": "module",
     "private": true,
     "pistonight/mono-dev": {
+        "lib": false,
         "oxlint": true,
         "import.meta.env": {
             "COMMIT": true,

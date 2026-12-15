@@ -78,6 +78,11 @@ export class RgbaArray {
     }
 }
 
+/** Remove the alpha component by setting it to 255 */
+export const rgbaRemoveAlpha = (rgba: number): number => {
+    return (0xff << 24) | (rgba & 0xffffff);
+};
+
 /**
  * Convert 0xAABBGGRR to hex in RRGGBB if A is 255, or RRGGBBAA if A is not 255.
  * Leading # is not returned
@@ -103,6 +108,22 @@ export const rgbaToHex = (rgba: number, alwaysIncludeAlpha: boolean = false): st
         return `${rHex}${gHex}${bHex}${aHex}`;
     }
     return `${rHex}${gHex}${bHex}`;
+};
+
+/**
+ * Convert 0xAABBGGRR to `rgba(R, G, B, A)`, where R/G/B is 0-255 and A is 0-1.
+ * A is rounded to 3 decimal places, which is enough to round-trip through rgbaFromCss.
+ */
+export const rgbaToRgbaCss = (rgba: number): string => {
+    const a = rgba >>> 24;
+    if (a === 0) {
+        return "rgba(0, 0, 0, 0)";
+    }
+    const r = rgba & 0xff;
+    const g = (rgba >> 8) & 0xff;
+    const b = (rgba >> 16) & 0xff;
+    const aDec = Number((a / 255).toFixed(3));
+    return `rgba(${r}, ${g}, ${b}, ${aDec})`;
 };
 
 /**
@@ -334,6 +355,26 @@ if (import.meta.vitest) {
             const a = make(3, 1);
             a.drawData(a, 0, 0, 1, 0, 2, 1);
             expect(rows(a)).toEqual([[1, 1, 2]]);
+        });
+    });
+
+    describe("rgbaToRgbaCss", () => {
+        it.each([
+            [0xff030201, "rgba(1, 2, 3, 1)"],
+            [0xffd5a269, "rgba(105, 162, 213, 1)"],
+            [0x80030201, "rgba(1, 2, 3, 0.502)"],
+            [0x01ffffff, "rgba(255, 255, 255, 0.004)"],
+            // zero alpha is always fully transparent black
+            [0, "rgba(0, 0, 0, 0)"],
+            [0x00ffffff, "rgba(0, 0, 0, 0)"],
+        ])("converts %s", (input, expected) => {
+            expect(rgbaToRgbaCss(input)).toBe(expected);
+        });
+        it("round-trips through rgbaFromCss for every alpha", () => {
+            for (let a = 1; a < 256; a++) {
+                const rgba = ((a << 24) | 0x563412) >>> 0;
+                expect(rgbaFromCss(rgbaToRgbaCss(rgba))).toBe(rgba);
+            }
         });
     });
 

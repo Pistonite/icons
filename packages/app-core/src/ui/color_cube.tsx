@@ -14,7 +14,9 @@ const styles = galeStyles({
         display: "inline-block",
         border: `1px solid ${tokens.colorNeutralForeground1}`,
         width: "16px",
+        minWidth: "16px",
         height: "16px",
+        minHeight: "16px",
     },
 });
 type K = {} & GaleLocalKey<keyof typeof styles>;

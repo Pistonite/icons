@@ -251,6 +251,9 @@ importers:
       mono-dev:
         specifier: 'catalog:'
         version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/3c4fef058adf2e3b29df0fe5e16b2cb7b737a0be(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+      pistcon-assets:
+        specifier: workspace:*
+        version: link:../icon-assets
 
   packages/app-core:
     dependencies:

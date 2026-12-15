@@ -4,10 +4,11 @@ import {
     type GaleLocalKey,
     galeStyles,
     GitHubLink,
+    isMobile,
     LanguagePicker,
 } from "@pistonite/celera";
 
-import { useDisplayMode, useStyleEngine } from "#ui";
+import { useStyleEngine } from "#ui";
 import { getNativeHost, type PageType, useGlobalStore, usePageType } from "#store";
 
 import { PageTab } from "./page_tab.tsx";
@@ -34,7 +35,7 @@ export const Header: React.FC = () => {
 
     const page = usePageType();
     const setPage = useGlobalStore((x) => x.setPage);
-    const mode = useDisplayMode();
+    const mobile = isMobile();
     const { width } = useWindowSize();
     const iconOnly = !!width && width < 520;
 
@@ -43,8 +44,8 @@ export const Header: React.FC = () => {
             {/* because the page tabs can change size, and the refs will
             not point to the same component when they do, the icon-only and icon-text page lists
             need to be separate components */}
-            {mode !== "mobile" && iconOnly && <PageList iconOnly page={page} setPage={setPage} />}
-            {mode !== "mobile" && !iconOnly && <PageList page={page} setPage={setPage} />}
+            {!mobile && iconOnly && <PageList iconOnly page={page} setPage={setPage} />}
+            {!mobile && !iconOnly && <PageList page={page} setPage={setPage} />}
             <div className={m("flex-row gap-4")}>
                 <DarkToggle />
                 <LanguagePicker />

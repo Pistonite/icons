@@ -9,3 +9,28 @@ library.colors: 颜色库
 library.palettes: 配色库
 library.icons: 图标库
 library.modifiers: 符号库
+
+color.standard_blue: 标准蓝
+color.standard_orange: 标准黄
+color.standard_green: 标准绿
+color.standard_pink: 标准粉
+color.standard_purple: 标准紫
+color.standard_gray: 标准灰
+color.malice_purple: 怨念紫
+color.deep_orange: 大师橙
+color.medoh_green: 神兽绿
+color.naboris_orange: 神兽黄
+color.ruta_blue: 神兽蓝
+color.rudania_red: 神兽红
+color.light_gold: 光亮金
+color.dark_gold: 暗黑金
+color.ultra_red: 究极红
+color.fuse_blue: 余料蓝
+color.dev_0: Dev 0
+color.dev_1: Dev 1
+color.dev_2: Dev 2
+color.dev_3: Dev 3
+color.dev_4: Dev 4
+color.dev_5: Dev 5
+color.dev_6: Dev 6
+

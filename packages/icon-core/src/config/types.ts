@@ -5,7 +5,9 @@ import { NUM_PALETTE_COLORS, type PistconColor, type PistconErr, type PistconPal
 
 export interface PistconLibrary {
     colors: Record<string, PistconColor>;
+    colorConfig: PistconColorConfig[];
     palettes: Record<string, PistconPalette>;
+    paletteConfig: PistconPaletteConfig[];
     tags: string[];
     icons: Record<string, PistconIconData>;
     modifiers: Record<string, PistconIconData>;
@@ -21,8 +23,8 @@ export interface PistconIconData {
 }
 
 export interface PistconLibraryConfig {
-    version: number,
-    sha256: string,
+    version: number;
+    sha256: string;
     configJson: {
         colors: PistconColorConfig[];
         palettes: PistconPaletteConfig[];
@@ -35,7 +37,7 @@ const CONFIG_VERSION = 1;
 
 export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary, PistconErr> => {
     if (config?.version !== CONFIG_VERSION) {
-        return { err: "config_old_version" }
+        return { err: "config_old_version" };
     }
     const { configJson, iconsJson, modifiersJson } = config;
     const colorRegistry: Record<string, PistconColor> = {};
@@ -87,7 +89,9 @@ export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary,
     return {
         val: {
             colors: colorRegistry,
+            colorConfig: configJson.colors,
             palettes: paletteRegistry,
+            paletteConfig: configJson.palettes,
             tags: [...tagRegistry],
             icons: iconRegistry,
             modifiers: modifierRegistry,

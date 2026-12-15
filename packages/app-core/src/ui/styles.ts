@@ -15,8 +15,8 @@ const PROJECT_STYLES = galeStyles({
     ...galeLayoutStyles,
     ...galeFlexStyles,
     ...galeOStyles,
-    ...galeGapStyles([4], {}),
-    ...galePadStyles([4, 8], {}),
+    ...galeGapStyles([4, 6, 32], {}),
+    ...galePadStyles([4, 8, 16], {}),
     ...galeColorStyles({
         toolbar1: tokens.colorNeutralBackground3,
         toolbar2: tokens.colorNeutralBackground2,
@@ -25,6 +25,6 @@ const PROJECT_STYLES = galeStyles({
 type G = {} & keyof typeof PROJECT_STYLES;
 export const useStyleEngine = gale<G>(PROJECT_STYLES);
 
-const DISPLAY_MODES = ["normal", "narrow", "mobile"] as const;
-export type DisplayMode = {} & (typeof DISPLAY_MODES)[number];
-export const useDisplayMode = pureUseDisplayMode<DisplayMode>;
+// const DISPLAY_MODES = ["normal", "narrow", "mobile"] as const;
+// export type DisplayMode = {} & (typeof DISPLAY_MODES)[number];
+// export const useDisplayMode = pureUseDisplayMode<DisplayMode>;

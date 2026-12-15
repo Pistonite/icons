@@ -30,3 +30,25 @@ export const httpGetNoCache = async <T>(
     }
     return body;
 };
+
+export const httpPostJson = async (
+    url: string,
+    body: string,
+): Promise<Result<Response, PistconErr>> => {
+    const response = await tryAsync(() =>
+        fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+        }),
+    );
+    if (response.err) {
+        log.error(response.err);
+        return { err: "net_request_failed" };
+    }
+    if (!response.val.ok) {
+        log.error(`${url} responded with status ${response.val.status}`);
+        return { err: "net_request_failed" };
+    }
+    return response;
+};

@@ -3,7 +3,7 @@
     "type": "module",
     "private": true,
     "pistonight/mono-dev": {
-        "lib": true,
+        "lib": "node",
         "oxlint": true,
         "nocheck": ["*.json"]
     },
@@ -15,6 +15,7 @@
         "mono-dev": "catalog:"
     },
     "exports": {
+        ".": "./src/index.ts",
         "./config.json": "./config.json",
         "./icons.json": "./icons.json",
         "./modifiers.json": "./modifiers.json"

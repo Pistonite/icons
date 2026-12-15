@@ -15,11 +15,26 @@ export interface LibraryStore {
     /** The current library. Empty until initLibraryStore loads it */
     library: PistconLibrary;
     setLibrary: (library: PistconLibrary) => void;
+    setColor: (name: string, outline: number, fill: number) => void,
 }
 
 export const useLibraryStore = create<LibraryStore>()((set) => ({
     library: { colors: {}, palettes: {}, tags: [], icons: {}, modifiers: {} },
     setLibrary: (library) => set({ library }),
+    setColor: (name, outline, fill) => {
+        set(({ library }) => {
+            if (!(name in library.colors)) {
+                return {};
+            }
+            const colors = {
+                ...library.colors,
+                [name]: { outline, fill }
+            };
+            return {
+                library: { ...library, colors }
+            }
+        })
+    }
 }));
 
 /**

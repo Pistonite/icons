@@ -21,7 +21,7 @@ export interface NativeHost {
     /** Save the loaded icon library to cache */
     saveIconLibraryConfigCached(config: PistconLibraryConfig): Promise<void>;
     /** Save the icon builtin library data (only called in local development mode) */
-    saveIconLibraryConfig(config: PistconLibraryConfig): Promise<void>;
+    saveIconLibraryConfig(config: PistconLibraryConfig): Promise<Void<PistconErr>>;
 
     // TODO: config API
     // loadConfig()

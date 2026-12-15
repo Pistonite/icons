@@ -9,3 +9,27 @@ library.colors: Colors
 library.palettes: Palettes
 library.icons: Icons
 library.modifiers: Modifiers
+
+color.standard_blue: Standard Blue
+color.standard_orange: Standard Orange
+color.standard_green: Standard Green
+color.standard_pink: Standard Pink
+color.standard_purple: Standard Purple
+color.standard_gray: Standard Gray
+color.malice_purple: Malice Purple
+color.deep_orange: Deep Orange
+color.medoh_green: Medoh Green
+color.naboris_orange: Naboris Orange
+color.ruta_blue: Ruta Blue
+color.rudania_red: Rudania Red
+color.light_gold: Light Gold
+color.dark_gold: Dark Gold
+color.ultra_red: Ultra Red
+color.fuse_blue: Fuse Blue
+color.dev_0: Dev 0
+color.dev_1: Dev 1
+color.dev_2: Dev 2
+color.dev_3: Dev 3
+color.dev_4: Dev 4
+color.dev_5: Dev 5
+color.dev_6: Dev 6
