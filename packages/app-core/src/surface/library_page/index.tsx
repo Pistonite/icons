@@ -5,7 +5,7 @@ import { Color24Regular, Edit24Regular, PaintBrush24Regular } from "@fluentui/re
 import { useWindowSize } from "@uidotdev/usehooks";
 
 import { useLibraryStore } from "#store";
-import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem } from "#ui";
+import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend } from "#ui";
 
 
 export const LibraryPage: React.FC = () => {
@@ -130,7 +130,13 @@ export const LibraryPage: React.FC = () => {
                             }>
                                 {t("library.palettes")} </WindowTitle>
                             <WindowContent>
-                                <span>{JSON.stringify(palettes)}</span>
+                                {Object.entries(palettes).map(([name, palette]) => {
+                                    return <div><PaletteLegend key={name}
+                                            palette={palette}
+                                        />
+                                    {name}
+                                </div>
+                                })}
                             </WindowContent>
                         </Window>
                 </ResizeLayout>
