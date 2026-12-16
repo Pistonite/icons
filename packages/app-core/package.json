@@ -18,7 +18,8 @@
         "@uidotdev/usehooks": "catalog:",
         "pistcon-core": "workspace:*",
         "react-colorful": "catalog:",
-        "zustand": "catalog:"
+        "zustand": "catalog:",
+        "use-callback-ref": "catalog:"
     },
     "peerDependencies": {
         "react": "catalog:",
@@ -38,6 +39,7 @@
         "#store": "./src/store/index.ts",
         "#surface/header": "./src/surface/header/index.tsx",
         "#surface/library_page": "./src/surface/library_page/index.tsx",
+        "#surface/maker_page": "./src/surface/maker_page/index.tsx",
         "#ui": "./src/ui/index.ts"
     }
 }

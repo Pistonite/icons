@@ -1,8 +1,10 @@
+import { tokens } from "@fluentui/react-components";
+
 import { Header } from "#surface/header";
+import { MakerPage } from "#surface/maker_page";
 import { LibraryPage } from "#surface/library_page";
 import { usePageType } from "#store";
 import { useStyleEngine } from "#ui";
-import { tokens } from "@fluentui/react-components";
 
 export const App: React.FC = () => {
     const m = useStyleEngine();
@@ -23,10 +25,6 @@ export const App: React.FC = () => {
 
 const BrowsePage: React.FC = () => {
     return "browse page";
-};
-
-const MakerPage: React.FC = () => {
-    return "maker page";
 };
 
 const CustomizePage: React.FC = () => {

@@ -1,3 +1,4 @@
+// oxlint-disable react/jsx-max-depth
 import { useRef, useState } from "react";
 import { ResizeLayout, useTranslation } from "@pistonite/celera";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, Body1, Body1Strong, Button, List, MessageBar, MessageBarActions, MessageBarBody, MessageBarTitle, Tab, TabList } from "@fluentui/react-components";
@@ -6,6 +7,8 @@ import { useWindowSize } from "@uidotdev/usehooks";
 
 import { useLibraryStore } from "#store";
 import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend, PaletteListItem } from "#ui";
+import { useCallbackRef } from "use-callback-ref";
+import { NUM_PALETTE_COLORS } from "pistcon-core";
 
 const EDITING_PALETTE_PAGE_COLOR_INDEX = {
     "frame": 0,
@@ -26,6 +29,7 @@ export const LibraryPage: React.FC = () => {
     const icons = useLibraryStore((x) => x.library.icons);
     const modifiers = useLibraryStore((x) => x.library.modifiers);
     const setColor = useLibraryStore((x) => x.setColor);
+    const setPalette = useLibraryStore((x) => x.setPalette);
 
     const { width } = useWindowSize();
     const narrow = !!width && width < 900;
@@ -43,47 +47,47 @@ export const LibraryPage: React.FC = () => {
     const selectedPaletteConfig = paletteConfig.find((x) => x.name === selectedPaletteName);
     const [editingPalettePage, setEditingPalettePage] = useState<EditingPalettePage>("frame");
 
-    const editingPaletteColorList1Ref = useRef<HTMLUListElement>(null);
-    const editingPaletteColorList2Ref = useRef<HTMLUListElement>(null);
+    const scrollColorListItemIntoView = (list: HTMLDivElement | HTMLUListElement | null, selectedName: string | undefined) => {
+        if (!list || !selectedName) {
+            return;
+        }
+        const selectedIndex = colorConfig.findIndex((x) => x.name === selectedName);
+        if (selectedIndex < 0 || selectedIndex >= list.childElementCount) {
+            return;
+        }
+        const child = list.children.item(selectedIndex);
+        if (!child) {
+            return;
+        }
+        const parent = list.parentElement;
+        if (parent) {
+            // check if child already visible, commented out because it looks kind of weird
+            // if it doesn't always scroll
+            // const childRect = child.getBoundingClientRect();
+            // const parentRect = parent.getBoundingClientRect();
+            // if (childRect.top >= parentRect.top && childRect.bottom <= parentRect.bottom) {
+            //     return;
+            // }
+            parent.style.scrollBehavior = "smooth";
+        }
+        child.scrollIntoView();
+        if (parent) {
+            parent.style.scrollBehavior = "initial";
+        }
+    };
 
     const scrollEditingPaletteColorListIntoView = (selectedPaletteName: string, editingPalettePage: EditingPalettePage) => {
         const selectedPaletteConfig = paletteConfig.find((x) => x.name === selectedPaletteName);
         if (!selectedPaletteConfig) {
             return;
         }
-        const colorIndex1 = EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage];
-        const colorIndex2 = EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1;
-        const selectedName1 = selectedPaletteConfig.colors[colorIndex1];
-        const selectedName2 = selectedPaletteConfig.colors[colorIndex2];
-        if (selectedName1 && editingPaletteColorList1Ref.current) {
-            const selectedIndex = colorConfig.findIndex((x) => x.name === selectedName1);
-            if (selectedIndex >= 0 && selectedIndex < editingPaletteColorList1Ref.current.childElementCount) {
-                const child = editingPaletteColorList1Ref.current.children.item(selectedIndex);
-                const parent = editingPaletteColorList1Ref.current.parentElement;
-                if (parent) {
-                    parent.style.scrollBehavior = "smooth";
-                }
-                child?.scrollIntoView();
-                if (parent) {
-                    parent.style.scrollBehavior = "initial";
-                }
-            }
-        }
-        if (selectedName2 && editingPaletteColorList2Ref.current) {
-            const selectedIndex = colorConfig.findIndex((x) => x.name === selectedName2);
-            if (selectedIndex >= 0 && selectedIndex < editingPaletteColorList2Ref.current.childElementCount) {
-                const child = editingPaletteColorList2Ref.current.children.item(selectedIndex);
-                const parent = editingPaletteColorList2Ref.current.parentElement;
-                if (parent) {
-                    parent.style.scrollBehavior = "smooth";
-                }
-                child?.scrollIntoView();
-                if (parent) {
-                    parent.style.scrollBehavior = "initial";
-                }
-            }
-        }
+        const colorIndex = EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage];
+        scrollColorListItemIntoView(editingPaletteColorList1Ref.current, selectedPaletteConfig.colors[colorIndex]);
+        scrollColorListItemIntoView(editingPaletteColorList2Ref.current, selectedPaletteConfig.colors[colorIndex + 1]);
     };
+    const editingPaletteColorList1Ref = useRef<HTMLDivElement | HTMLUListElement>(null);
+    const editingPaletteColorList2Ref = useRef<HTMLDivElement | HTMLUListElement>(null);
+
 
     return (
         <div className={m("flex-1 flex-col min-h-0")}>
@@ -261,28 +265,45 @@ export const LibraryPage: React.FC = () => {
                                                         selectedPaletteConfig?.colors[EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage]]
                                                         === name
                                                     }
-                                                    onSelect={() => {}}
+                                                    onSelect={
+                                                        (name) => {
+                                                            setPalette(selectedPaletteName, EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage], name)
+                                                        }
+                                                    }
                                                 />
                                             })}
                                         </List>
                                     </WindowContent>
-                                    {
-                                        editingPalettePage !== "modifier" &&
-                                            <WindowContent>
-                                                <List ref={editingPaletteColorList2Ref}className={m("flex-1")}navigationMode="items">
-                                            {colorConfig.map(({name}) => {
-                                                        return <ColorListItem key={name} name={name} 
-                                                            color={colors[name]}
-                                                    selected={
-                                                        selectedPaletteConfig?.colors[EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1]
-                                                        === name
-                                                    }
-                                                    onSelect={() => {}}
-                                                        />
-                                                    })}
-                                                </List>
-                                            </WindowContent>
-                                    }
+                                    <div
+                                        // this hack makes the list mounted since we need to scroll it
+                                        // and fxxking react compiler does NOT want me to useEffect/useState
+                                        style = {{
+                                            display: "contents",
+                                            ...(EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] === NUM_PALETTE_COLORS - 1 ? {
+                                                pointerEvents: "none",
+                                                visibility: "hidden"
+                                            } : {})
+                                        }}
+                                    >
+                                        <WindowContent
+                                        >
+                                            <List ref={editingPaletteColorList2Ref}className={m("flex-1")}navigationMode="items"
+                                            >
+                                                {colorConfig.map(({name}) => {
+                                                    return <ColorListItem key={name} name={name} 
+                                                        color={colors[name]}
+                                                        selected={
+                                                            selectedPaletteConfig?.colors[EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1]
+                                                                === name
+                                                        }
+                                                        onSelect={(name) => {
+                                                            setPalette(selectedPaletteName, EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1, name)
+                                                        }}
+                                                    />
+                                                })}
+                                            </List>
+                                        </WindowContent>
+                                    </div>
                                 </div>
                         </Window>
                         </Window>
