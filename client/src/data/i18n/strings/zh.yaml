@@ -38,10 +38,17 @@ color.MedohGreen: 神兽绿
 color.NaborisOrange: 神兽黄
 color.RutaBlue: 神兽蓝
 color.RudaniaRed: 神兽红
+color.SpiritPurple: 灵魂紫
 color.LightGold: 光亮金
 color.DarkGold: 暗黑金
 color.UltraRed: 究极红
 color.FuseBlue: 余料蓝
+color.ForestGreen: 森林绿
+color.PowerRed: 力量红
+color.ZoraBlue: 卓拉蓝
+color.HeavyPurple: 沉重紫
+color.RustyGray: 锈迹灰
+color.MarbleWhite: 石碑白
 color.Custom: （自定义）
 
 palette.StandardBlue: 标准蓝
@@ -52,7 +59,7 @@ palette.StandardPink: 标准粉
 palette.StandardPurple: 标准紫
 palette.StandardGray: 标准灰
 palette.Malice: 怨念
-palette.MasterCycle: 大师摩托
+palette.MasterCycle: 大师橙
 palette.Medoh: 风神兽
 palette.Naboris: 雷神兽
 palette.Ruta: 水神兽
@@ -61,6 +68,12 @@ palette.Gold: 金
 palette.DarkGold: 暗金
 palette.UltraRed: 究极红
 palette.FuseBlue: 余料蓝
+palette.PowerRed: 力量红
+palette.ForestEmerald: 森林绿
+palette.GoronRuby: 鼓隆红
+palette.ZoraSapphire: 卓拉蓝
+palette.BombPurple: 炸弹紫
+palette.PedestalWhite: 石碑白
 palette.Custom: （自定义）
 
 icon.character: 人物
@@ -83,6 +96,7 @@ icon.character.terrako: Terrako
 icon.character.urbosa: 乌尔波扎
 icon.character.yunobo: 阿陨
 icon.character.zelda: 塞尔达
+icon.character.saria: Saria
 
 icon.location: 地点
 icon.location.castle: 城堡
@@ -103,6 +117,15 @@ icon.location.tower: 希卡塔
 icon.location.travel_medallion: 传送标注器
 icon.location.water_temple: 水神殿
 icon.location.wind_temple: 风神殿
+icon.location.bolero_of_fire: 火之舞曲
+icon.location.goron: 鼓隆城
+icon.location.kokiri: 科奇里森林
+icon.location.minuet_of_forest: 森之舞曲
+icon.location.nocturne_of_shadow: 暗之幻曲
+icon.location.prelude_of_light: 光之前奏
+icon.location.requiem_of_spirit: 魂之慰曲
+icon.location.serenade_of_water: 水之夜曲
+icon.location.zora: 卓拉领域
 
 icon.misc: 其他
 icon.misc.apple: 苹果
@@ -117,6 +140,9 @@ icon.misc.monster: 怪物
 icon.misc.pot: 锅
 icon.misc.shield: 盾牌
 icon.misc.square: 方块
+icon.misc.hex_frame: 六边框
+icon.misc.large_handle: 大柄
+icon.misc.megaton_hammer: 万吨锤
 
 icon.rune: 技能
 icon.rune.ascend: 通天术
@@ -130,6 +156,16 @@ icon.rune.round_bomb: 圆炸弹
 icon.rune.square_bomb: 方炸弹
 icon.rune.stasis: 静止器
 icon.rune.ultrahand: 究极手
+icon.rune.din: 迪荧
+icon.rune.farore: 花柔
+icon.rune.gauntlet: 手套
+icon.rune.hookshot: 钩索
+icon.rune.longshot: 长钩索
+icon.rune.nayru: 娜如
+icon.rune.ocarina: 陶笛
+icon.rune.ocarina_of_time: 时之笛
+icon.rune.song_of_time: 时之歌
+icon.rune.triforce: 三角神力
 
 icon.shrine: 神庙
 icon.shrine.shrine: 希卡神庙
