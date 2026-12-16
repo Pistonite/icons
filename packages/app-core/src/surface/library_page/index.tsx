@@ -1,19 +1,28 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ResizeLayout, useTranslation } from "@pistonite/celera";
-import { Body1, Body1Strong, Button, List, MessageBar, MessageBarActions, MessageBarBody, MessageBarTitle, Tab, TabList } from "@fluentui/react-components";
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, Body1, Body1Strong, Button, List, MessageBar, MessageBarActions, MessageBarBody, MessageBarTitle, Tab, TabList } from "@fluentui/react-components";
 import { Color24Regular, Edit24Regular, PaintBrush24Regular } from "@fluentui/react-icons";
 import { useWindowSize } from "@uidotdev/usehooks";
 
 import { useLibraryStore } from "#store";
-import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend } from "#ui";
+import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend, PaletteListItem } from "#ui";
 
+const EDITING_PALETTE_PAGE_COLOR_INDEX = {
+    "frame": 0,
+    "icon": 2,
+    "extra": 4,
+    "modifier": 6,
+} as const;
+type EditingPalettePage = keyof typeof EDITING_PALETTE_PAGE_COLOR_INDEX; 
 
 export const LibraryPage: React.FC = () => {
     const m = useStyleEngine();
     const t = useTranslation();
 
     const colors = useLibraryStore((x) => x.library.colors);
+    const colorConfig = useLibraryStore((x) => x.library.colorConfig);
     const palettes = useLibraryStore((x) => x.library.palettes);
+    const paletteConfig = useLibraryStore((x) => x.library.paletteConfig);
     const icons = useLibraryStore((x) => x.library.icons);
     const modifiers = useLibraryStore((x) => x.library.modifiers);
     const setColor = useLibraryStore((x) => x.setColor);
@@ -25,9 +34,56 @@ export const LibraryPage: React.FC = () => {
     const [bottomIsIconPage, setBottomIsIconPage] = useState(false);
     const [colorVsPaletteValuePercent, setColorVsPaletteValuePercent] = useState(40);
     const [colorEditValuePercent, setColorEditValuePercent] = useState(30);
+    const [paletteEditValuePercent, setPaletteEditValuePercent] = useState(40);
 
     const [selectedColorNameState, setSelectedColorName] = useState("");
     const selectedColorName = selectedColorNameState || Object.keys(colors)[0] || "";
+    const [selectedPaletteNameState, setSelectedPaletteName] = useState("");
+    const selectedPaletteName = selectedPaletteNameState || Object.keys(palettes)[0] || "";
+    const selectedPaletteConfig = paletteConfig.find((x) => x.name === selectedPaletteName);
+    const [editingPalettePage, setEditingPalettePage] = useState<EditingPalettePage>("frame");
+
+    const editingPaletteColorList1Ref = useRef<HTMLUListElement>(null);
+    const editingPaletteColorList2Ref = useRef<HTMLUListElement>(null);
+
+    const scrollEditingPaletteColorListIntoView = (selectedPaletteName: string, editingPalettePage: EditingPalettePage) => {
+        const selectedPaletteConfig = paletteConfig.find((x) => x.name === selectedPaletteName);
+        if (!selectedPaletteConfig) {
+            return;
+        }
+        const colorIndex1 = EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage];
+        const colorIndex2 = EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1;
+        const selectedName1 = selectedPaletteConfig.colors[colorIndex1];
+        const selectedName2 = selectedPaletteConfig.colors[colorIndex2];
+        if (selectedName1 && editingPaletteColorList1Ref.current) {
+            const selectedIndex = colorConfig.findIndex((x) => x.name === selectedName1);
+            if (selectedIndex >= 0 && selectedIndex < editingPaletteColorList1Ref.current.childElementCount) {
+                const child = editingPaletteColorList1Ref.current.children.item(selectedIndex);
+                const parent = editingPaletteColorList1Ref.current.parentElement;
+                if (parent) {
+                    parent.style.scrollBehavior = "smooth";
+                }
+                child?.scrollIntoView();
+                if (parent) {
+                    parent.style.scrollBehavior = "initial";
+                }
+            }
+        }
+        if (selectedName2 && editingPaletteColorList2Ref.current) {
+            const selectedIndex = colorConfig.findIndex((x) => x.name === selectedName2);
+            if (selectedIndex >= 0 && selectedIndex < editingPaletteColorList2Ref.current.childElementCount) {
+                const child = editingPaletteColorList2Ref.current.children.item(selectedIndex);
+                const parent = editingPaletteColorList2Ref.current.parentElement;
+                if (parent) {
+                    parent.style.scrollBehavior = "smooth";
+                }
+                child?.scrollIntoView();
+                if (parent) {
+                    parent.style.scrollBehavior = "initial";
+                }
+            }
+        }
+    };
 
     return (
         <div className={m("flex-1 flex-col min-h-0")}>
@@ -66,7 +122,7 @@ export const LibraryPage: React.FC = () => {
                         minHeight={132}
                         secondMinWidth={512}
                     >
-                        <Window>
+                        <Window background={1}>
                             <WindowTitle icon={
                                 <PaintBrush24Regular/>
                             }>
@@ -75,9 +131,9 @@ export const LibraryPage: React.FC = () => {
                                 <List
                                     navigationMode="items"
                                 >
-                                {Object.entries(colors).map(([name, color]) => {
+                                {colorConfig.map(({name}) => {
                                     return <ColorListItem key={name} name={name} 
-                                            color={color}
+                                            color={colors[name]}
                                             selected={selectedColorName === name}
                                             onSelect={setSelectedColorName}
                                         />
@@ -124,21 +180,113 @@ export const LibraryPage: React.FC = () => {
                             </WindowContent>
                         </Window>
                     </ResizeLayout>
-                        <Window>
+                    <ResizeLayout className={m("wh-100")}
+                        valuePercent={paletteEditValuePercent}
+                        setValuePercent={setPaletteEditValuePercent}
+                        minWidth={240}
+                        minHeight={132}
+                        secondMinWidth={100}
+                    >
+                        <Window background={1}>
                             <WindowTitle icon={
                                 <Color24Regular/>
                             }>
                                 {t("library.palettes")} </WindowTitle>
                             <WindowContent>
-                                {Object.entries(palettes).map(([name, palette]) => {
-                                    return <div><PaletteLegend key={name}
-                                            palette={palette}
+                                <List
+                                    navigationMode="items"
+                                >
+                                {paletteConfig.map(({name}) => {
+                                    return <PaletteListItem key={name} name={name} palette={palettes[name]} 
+                                            selected={selectedPaletteName === name}
+                                            onSelect={(name) => {
+                                                setSelectedPaletteName(name);
+                                                scrollEditingPaletteColorListIntoView(name, editingPalettePage)
+                                            }}
                                         />
-                                    {name}
-                                </div>
                                 })}
+                                </List>
                             </WindowContent>
                         </Window>
+                        <Window>
+                            <WindowTitle icon={
+                                <Edit24Regular/>
+                            }>
+                                {t(`palette.${selectedPaletteName}`) + " ("+  selectedPaletteName+")"}
+                            </WindowTitle>
+                        <Window background={1}>
+                            <WindowBar>
+                    <TabList
+                        className={m("bg-toolbar2")}
+                        selectedValue={editingPalettePage}
+                        onTabSelect={(_, data) => {
+                                            const newPage = data.value as EditingPalettePage;
+                            setEditingPalettePage(newPage);
+                                            scrollEditingPaletteColorListIntoView(selectedPaletteName, newPage)
+                        }}
+                    >
+                        <Tab value="frame" style={{padding: "4px 10px"}}>
+                                            <span className={m("flex-inline flex-centera gap-6")}>
+                                                {t("library.frame")}
+                                                { !!palettes[selectedPaletteName] && <PaletteLegend palette={palettes[selectedPaletteName]} indices={[0, 2]} /> }
+                                            </span>
+                        </Tab>
+                        <Tab value="icon" style={{padding: "4px 10px"}}>
+                                            <span className={m("flex-inline flex-centera gap-6")}>
+                                                {t("library.icon")}
+                                                { !!palettes[selectedPaletteName] && <PaletteLegend palette={palettes[selectedPaletteName]} indices={[2, 4]} /> }
+                                            </span>
+                        </Tab>
+                        <Tab value="extra" style={{padding: "4px 10px"}}>
+                                            <span className={m("flex-inline flex-centera gap-6")}>
+                                                {t("library.extra")}
+                                                { !!palettes[selectedPaletteName] && <PaletteLegend palette={palettes[selectedPaletteName]} indices={[4, 6]} /> }
+                                            </span>
+                        </Tab>
+                        <Tab value="modifier" style={{padding: "4px 10px"}}>
+                                            <span className={m("flex-inline flex-centera gap-6")}>
+                                                {t("library.modifier")}
+                                                { !!palettes[selectedPaletteName] && <PaletteLegend palette={palettes[selectedPaletteName]} indices={[6, 7]} /> }
+                                            </span>
+                        </Tab>
+                    </TabList>
+                                </WindowBar>
+                                <div className={m("flex-row flex-1 min-h-0")}>
+                                    <WindowContent>
+                                        <List ref={editingPaletteColorList1Ref}className={m("flex-1")}navigationMode="items">
+                                            {colorConfig.map(({name}) => {
+                                                return <ColorListItem key={name} name={name} 
+                                                    color={colors[name]}
+                                                    selected={
+                                                        selectedPaletteConfig?.colors[EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage]]
+                                                        === name
+                                                    }
+                                                    onSelect={() => {}}
+                                                />
+                                            })}
+                                        </List>
+                                    </WindowContent>
+                                    {
+                                        editingPalettePage !== "modifier" &&
+                                            <WindowContent>
+                                                <List ref={editingPaletteColorList2Ref}className={m("flex-1")}navigationMode="items">
+                                            {colorConfig.map(({name}) => {
+                                                        return <ColorListItem key={name} name={name} 
+                                                            color={colors[name]}
+                                                    selected={
+                                                        selectedPaletteConfig?.colors[EDITING_PALETTE_PAGE_COLOR_INDEX[editingPalettePage] + 1]
+                                                        === name
+                                                    }
+                                                    onSelect={() => {}}
+                                                        />
+                                                    })}
+                                                </List>
+                                            </WindowContent>
+                                    }
+                                </div>
+                        </Window>
+                        </Window>
+                    </ResizeLayout>
                 </ResizeLayout>
 
                 <div className={m("wh-100 flex-col o-hidden")}>

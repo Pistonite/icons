@@ -6,6 +6,10 @@ includes:
     flatten: true
     optional: true
 
+  app-browser: { taskfile: ./packages/app-browser, dir: ./packages/app-browser, internal: true }
+
 tasks:
   install:
     - pnpm install
+  dev:
+    - task: app-browser:dev

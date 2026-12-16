@@ -14,38 +14,38 @@ export interface ColorListItemProps {
     onSelect: (name: string) => void
 }
 
-
-const styles = galeStyles({
-    container: {
-        ":hover": {
-            backgroundColor: tokens.colorNeutralBackground1Hover,
-        },
-        boxSizing: "border-box",
-        border: `1px solid transparent`,
-        padding: "2px",
-    },
-    selected: {
-        border: `1px solid ${tokens.colorBrandStroke1}`,
-        borderRadius: "2px"
-    },
-    label: {
-        whiteSpace: "nowrap",
-        textOverflow: "hidden",
-        overflow: "hidden"
-    }
-});
-type K = {} & GaleLocalKey<keyof typeof styles>;
-const useStyles = useStyleEngine.extend<K>(styles);
+//
+// const styles = galeStyles({
+//     container: {
+//         ":hover": {
+//             backgroundColor: tokens.colorNeutralBackground3Hover,
+//         },
+//         boxSizing: "border-box",
+//         border: `1px solid transparent`,
+//         padding: "2px",
+//     },
+//     selected: {
+//         border: `1px solid ${tokens.colorBrandStroke1}`,
+//         borderRadius: "2px"
+//     },
+//     label: {
+//         whiteSpace: "nowrap",
+//         textOverflow: "hidden",
+//         overflow: "hidden"
+//     }
+// });
+// type K = {} & GaleLocalKey<keyof typeof styles>;
+// const useStyles = useStyleEngine.extend<K>(styles);
 
 /** A list tiem showing a color */
 export const ColorListItem  = forwardRef<HTMLDivElement, ColorListItemProps>(({ name, selected, color, onSelect}, ref) => {
-    const m = useStyles();
+    const m = useStyleEngine();
     const t = useTranslation();
     return (
-        <ListItem ref={ref} value={name} data-value={name} className={m("c-container", selected && "c-selected")}
+        <ListItem ref={ref} value={name} data-value={name} className={m("list-container", selected && "list-selected")}
             onAction={() => onSelect(name)}
         >
-            <span className={m("flex-row gap-4 flex-centera flex-1 c-label")}>
+            <span className={m("flex-row gap-4 flex-centera flex-1 list-label")}>
                 <ColorCube rgba={color.outline}/>
                 <ColorCube rgba={color.fill}/>
                 {t(`color.${name}`)}

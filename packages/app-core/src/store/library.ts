@@ -3,10 +3,14 @@ import { create } from "zustand";
 
 import {
     configLoad,
+    type PistconColorConfig,
+    rgbaToHex,
     type NativeHost,
     type PistconErr,
     type PistconLibrary,
     type PistconLibraryConfig,
+    NUM_PALETTE_COLORS,
+    PistconPaletteConfig,
 } from "pistcon-core";
 
 import { log } from "./util.ts";
@@ -16,22 +20,61 @@ export interface LibraryStore {
     library: PistconLibrary;
     setLibrary: (library: PistconLibrary) => void;
     setColor: (name: string, outline: number, fill: number) => void,
+    setPalette: (name: string, index: number, colorName: string) => void,
 }
 
 export const useLibraryStore = create<LibraryStore>()((set) => ({
-    library: { colors: {}, palettes: {}, tags: [], icons: {}, modifiers: {} },
+    library: { colors: {}, colorConfig: [],palettes: {}, paletteConfig: [],tags: [], icons: {}, modifiers: {} },
     setLibrary: (library) => set({ library }),
     setColor: (name, outline, fill) => {
         set(({ library }) => {
             if (!(name in library.colors)) {
                 return {};
             }
+            const colorConfig: PistconColorConfig[] = library.colorConfig.map((config) => {
+                if (config.name === name) {
+                    return { outline: "#" + rgbaToHex(outline), fill: "#" + rgbaToHex(fill), name };
+                } else {
+                    return config;
+                }
+            });
             const colors = {
                 ...library.colors,
                 [name]: { outline, fill }
             };
             return {
-                library: { ...library, colors }
+                library: { ...library, colors, colorConfig }
+            }
+        });
+    },
+    setPalette: (name, index, colorName) => {
+        set(({ library }) => {
+            if (!(name in library.palettes)) {
+                return {};
+            }
+            if (index < 0 || index >= NUM_PALETTE_COLORS) {
+                return {};
+            }
+            if (!(colorName in library.colors)) {
+                return {};
+            }
+            const paletteConfig: PistconPaletteConfig[] = library.paletteConfig.map((config) => {
+                if (config.name === name) {
+                    const colors = config.colors.map((currColor, i) => i === index ? colorName : currColor);
+                    return {name, colors};
+                } else {
+                    return config;
+                }
+            });
+            const data = library.palettes[name].data.map((currColor, i) => i === index?
+            library.colors[colorName]
+            : currColor);
+            const palettes = {
+                ...library.palettes,
+                [name]: { data }
+            };
+            return {
+                library: { ...library, palettes, paletteConfig }
             }
         })
     }

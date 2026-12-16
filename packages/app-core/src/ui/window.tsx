@@ -32,10 +32,14 @@ const styles = galeStyles({
 type K = {} & GaleLocalKey<keyof typeof styles>;
 const useStyles = useStyleEngine.extend<K>(styles);
 
-export const Window: React.FC<PropsWithChildren> = ({children}) => {
+export interface WindowProps {
+    background?: 1 | 2
+}
+
+export const Window: React.FC<PropsWithChildren<WindowProps>> = ({ background, children}) => {
     const m = useStyleEngine();
     return (
-    <div className={m("wh-100 flex-col o-hidden")}>
+    <div className={m("wh-100 flex-col o-hidden", background && `bg-toolbar${background}`)}>
             {children}
     </div>
     )
