@@ -38,10 +38,17 @@ color.MedohGreen: Medoh Green
 color.NaborisOrange: Naboris Orange
 color.RutaBlue: Ruta Blue
 color.RudaniaRed: Rudania Red
+color.SpiritPurple: Spirit Purple
 color.LightGold: Light Gold
 color.DarkGold: Dark Gold
 color.UltraRed: Ultra Red
 color.FuseBlue: Fuse Blue
+color.ForestGreen: Forest Green
+color.PowerRed: Power Red
+color.ZoraBlue: Zora Blue
+color.HeavyPurple: Heavy Purple
+color.RustyGray: Rusty Gray
+color.MarbleWhite: Marble White
 color.Custom: (Custom)
 
 palette.StandardBlue: Standard Blue
@@ -61,6 +68,12 @@ palette.Gold: Gold
 palette.DarkGold: Dark Gold
 palette.UltraRed: Ultra Red
 palette.FuseBlue: Fuse Blue
+palette.PowerRed: Power Red
+palette.ForestEmerald: Forest Emerald
+palette.GoronRuby: Goron Ruby
+palette.ZoraSapphire: Zora Sapphire
+palette.BombPurple: Bomb Purple
+palette.PedestalWhite: Pedestal White
 palette.Custom: (Custom)
 
 icon.character: Character
@@ -83,6 +96,7 @@ icon.character.terrako: Terrako
 icon.character.urbosa: Urbosa
 icon.character.yunobo: Yunobo
 icon.character.zelda: Zelda
+icon.character.saria: Saria
 
 icon.location: Location
 icon.location.castle: Castle
@@ -103,6 +117,15 @@ icon.location.tower: Sheika Tower
 icon.location.travel_medallion: Travel Medallion
 icon.location.water_temple: Water Temple
 icon.location.wind_temple: Wind Temple
+icon.location.bolero_of_fire: Bolero of Fire
+icon.location.goron: Goron City
+icon.location.kokiri: Kokiri Forest
+icon.location.minuet_of_forest: Minuet of Forest
+icon.location.nocturne_of_shadow: Nocturne of Shadow
+icon.location.prelude_of_light: Prelude of Light
+icon.location.requiem_of_spirit: Requiem of Spirit
+icon.location.serenade_of_water: Serenade of Water
+icon.location.zora: Zora Domain
 
 icon.misc: Miscellanous
 icon.misc.apple: Apple
@@ -117,6 +140,9 @@ icon.misc.monster: Monster
 icon.misc.pot: Pot
 icon.misc.shield: Shield
 icon.misc.square: Square
+icon.misc.hex_frame: Hex Frame
+icon.misc.large_handle: Large Handle
+icon.misc.megaton_hammer: Megaton Hammer
 
 icon.rune: Rune
 icon.rune.ascend: Ascend
@@ -130,6 +156,16 @@ icon.rune.round_bomb: Round Bomb
 icon.rune.square_bomb: Square Bomb
 icon.rune.stasis: Stasis
 icon.rune.ultrahand: Ultra Hand
+icon.rune.din: Din
+icon.rune.farore: Farore
+icon.rune.gauntlet: Guantlet
+icon.rune.hookshot: Hookshot
+icon.rune.longshot: Longshot
+icon.rune.nayru: Nayru
+icon.rune.ocarina: Ocarina
+icon.rune.ocarina_of_time: Ocarina of Time
+icon.rune.song_of_time: Song of Time
+icon.rune.triforce: Triforce
 
 icon.shrine: Shrine
 icon.shrine.shrine: Shrine (Sheika)

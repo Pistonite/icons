@@ -26,10 +26,17 @@ export const Colors = {
     NaborisOrange: defineColor("8c5e28", "fdfdfd"),
     RutaBlue: defineColor("69a2d5", "fdfdfd"),
     RudaniaRed: defineColor("d57b69", "fdfdfd"),
+    SpiritPurple: defineColor("613b75", "fdfdfd"),
     LightGold: defineColor("cfa240", "ffd700"),
     DarkGold: defineColor("cfa240", "000000"),
     UltraRed: defineColor("633830", "f0673a"),
     FuseBlue: defineColor("2a767d", "59ffff"),
+    ForestGreen: defineColor("2a767d", "5fb01e"),
+    PowerRed: defineColor("633830", "cd3822"),
+    ZoraBlue: defineColor("2a617d", "06d3e9"),
+    HeavyPurple: defineColor("cfa240", "001a8e"),
+    RustyGray: defineColor("4e4d4b", "8a8a8a"),
+    MarbleWhite: defineColor("979995", "d6d9d3"),
 } as const;
 
 export const ColorNames = Object.keys(Colors) as ColorName[];
@@ -56,7 +63,7 @@ export const Palettes = {
     Incomplete: {
         frame: "StandardBlue",
         center: "StandardOrange",
-        modifier: "StandardOrange",
+        modifier: "NaborisOrange",
     },
     StandardGreen: {
         frame: "StandardGreen",
@@ -127,6 +134,36 @@ export const Palettes = {
         frame: "FuseBlue",
         center: "FuseBlue",
         modifier: "FuseBlue",
+    },
+    PowerRed: {
+        frame: "PowerRed",
+        center: "PowerRed",
+        modifier: "PowerRed",
+    },
+    ForestEmerald: {
+        frame: "LightGold",
+        center: "ForestGreen",
+        modifier: "MedohGreen",
+    },
+    GoronRuby: {
+        frame: "LightGold",
+        center: "PowerRed",
+        modifier: "RudaniaRed",
+    },
+    ZoraSapphire: {
+        frame: "LightGold",
+        center: "ZoraBlue",
+        modifier: "RutaBlue",
+    },
+    BombPurple: {
+        frame: "LightGold",
+        center: "HeavyPurple",
+        modifier: "SpiritPurple",
+    },
+    PedestalWhite: {
+        frame: "MarbleWhite",
+        center: "DeepOrange",
+        modifier: "MarbleWhite",
     },
 } as const;
 
