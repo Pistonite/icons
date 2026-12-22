@@ -96,7 +96,8 @@ icon.character.terrako: Terrako
 icon.character.urbosa: 乌尔波扎
 icon.character.yunobo: 阿陨
 icon.character.zelda: 塞尔达
-icon.character.saria: Saria
+icon.character.saria: 莎莉亚
+icon.character.cucco: 咕咕鸡
 
 icon.location: 地点
 icon.location.castle: 城堡
@@ -166,6 +167,7 @@ icon.rune.ocarina: 陶笛
 icon.rune.ocarina_of_time: 时之笛
 icon.rune.song_of_time: 时之歌
 icon.rune.triforce: 三角神力
+icon.rune.bottle: 瓶子
 
 icon.shrine: 神庙
 icon.shrine.shrine: 希卡神庙
