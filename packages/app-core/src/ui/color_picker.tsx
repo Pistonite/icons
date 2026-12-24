@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Field, Input } from "@fluentui/react-components";
 import { HexColorPicker, RgbaStringColorPicker } from "react-colorful";
-import { GaleLocalKey, galeStyles } from "@pistonite/celera";
+import { type GaleLocalKey, galeStyles } from "@pistonite/celera";
 
 import { rgbaFromCss, rgbaRemoveAlpha, rgbaToHex, rgbaToRgbaCss } from "pistcon-core";
 

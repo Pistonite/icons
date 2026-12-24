@@ -5,7 +5,6 @@ import {
     galeGapStyles,
     galeFlexStyles,
     galePadStyles,
-    useDisplayMode as pureUseDisplayMode,
     galeLayoutStyles,
     galeColorStyles,
     galeOStyles,

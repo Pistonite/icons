@@ -1,5 +1,5 @@
 import type { Result, Void} from "@pistonite/pure/result";
-import type { PistconErr, PistconLibraryConfig } from "pistcon-core";
+import type { PistconErr, PistconLibraryConfig, PistconLibraryConfigData } from "pistcon-core";
 import { appCoreMain } from "pistcon-app-core";
 
 import { loadCachedLibraryConfig, saveCachedLibraryConfig } from "./library_cache.ts";
@@ -20,13 +20,12 @@ const loadIconLibraryConfigHash = async (): Promise<string> => {
     return result.val || "";
 };
 
-const saveIconLibraryConfig = async (config: PistconLibraryConfig): Promise<Void<PistconErr>> => {
+const saveIconLibraryConfig = async (config: PistconLibraryConfigData): Promise<Void<PistconErr>> => {
     if (!import.meta.env.DEV) {
         return {};
     }
     // post the config to the dev server
-    const { configJson, iconsJson, modifiersJson } = config;
-    const payload = JSON.stringify({ configJson, iconsJson, modifiersJson });
+    const payload = JSON.stringify(config);
     const result = await httpPostJson("/api-dev/save-library", payload);
     if (result.err) {
         return result;

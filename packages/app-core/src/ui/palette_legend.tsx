@@ -33,7 +33,7 @@ export const PaletteLegend: React.FC<PaletteLegendProps> = ({ palette, indices }
     return (
         <span aria-hidden className={m("c-container")} style={{width: `${width}px`, minWidth: `${width}px`}}>
             {
-                palette.data.map((data, i) => {
+                palette.map((data, i) => {
                     if (indices && (i < indices[0] || i >= indices[1])) {
                         return null;
                     }
@@ -43,7 +43,7 @@ export const PaletteLegend: React.FC<PaletteLegendProps> = ({ palette, indices }
                 })
             }
             {
-                palette.data.map((data, i) => {
+                palette.map((data, i) => {
                     if (indices && (i < indices[0] || i >= indices[1])) {
                         return null;
                     }

@@ -1,8 +1,9 @@
 import { tokens } from "@fluentui/react-components";
 import { type GaleLocalKey, galeStyles } from "@pistonite/celera";
 
-import { useStyleEngine } from "./styles.ts";
 import { rgbaToHex } from "pistcon-core";
+
+import { useStyleEngine } from "./styles.ts";
 
 export interface ColorCubeProps {
     /** 0xAABBGGRR to display */

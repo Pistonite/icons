@@ -1,8 +1,8 @@
 import { forwardRef } from "react";
-import { GaleLocalKey, galeStyles, useTranslation } from "@pistonite/celera";
-import { ListItem, tokens } from "@fluentui/react-components";
+import { useTranslation } from "@pistonite/celera";
+import { ListItem } from "@fluentui/react-components";
 
-import { PistconColor } from "pistcon-core";
+import type { PistconColor } from "pistcon-core";
 
 import { useStyleEngine } from "./styles.ts";
 import { ColorCube } from "./color_cube.tsx";
@@ -13,29 +13,6 @@ export interface ColorListItemProps {
     selected?: boolean;
     onSelect: (name: string) => void
 }
-
-//
-// const styles = galeStyles({
-//     container: {
-//         ":hover": {
-//             backgroundColor: tokens.colorNeutralBackground3Hover,
-//         },
-//         boxSizing: "border-box",
-//         border: `1px solid transparent`,
-//         padding: "2px",
-//     },
-//     selected: {
-//         border: `1px solid ${tokens.colorBrandStroke1}`,
-//         borderRadius: "2px"
-//     },
-//     label: {
-//         whiteSpace: "nowrap",
-//         textOverflow: "hidden",
-//         overflow: "hidden"
-//     }
-// });
-// type K = {} & GaleLocalKey<keyof typeof styles>;
-// const useStyles = useStyleEngine.extend<K>(styles);
 
 /** A list tiem showing a color */
 export const ColorListItem  = forwardRef<HTMLDivElement, ColorListItemProps>(({ name, selected, color, onSelect}, ref) => {

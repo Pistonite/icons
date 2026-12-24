@@ -10,7 +10,7 @@ import {
     type PistconLibrary,
     type PistconLibraryConfig,
     NUM_PALETTE_COLORS,
-    PistconPaletteConfig,
+    type PistconPaletteConfig,
 } from "pistcon-core";
 
 import { log } from "./util.ts";
@@ -66,12 +66,12 @@ export const useLibraryStore = create<LibraryStore>()((set) => ({
                     return config;
                 }
             });
-            const data = library.palettes[name].data.map((currColor, i) => i === index?
+            const palette = library.palettes[name].map((currColor, i) => i === index?
             library.colors[colorName]
             : currColor);
             const palettes = {
                 ...library.palettes,
-                [name]: { data }
+                [name]: palette
             };
             return {
                 library: { ...library, palettes, paletteConfig }
@@ -142,7 +142,7 @@ const updateFromServer = async (
 };
 
 const loadIntoStore = (config: PistconLibraryConfig): Void<PistconErr> => {
-    const library = tryCatch(() => configLoad(config));
+    const library = tryCatch(() => configLoad(config.version, config.data));
     if (library.err) {
         console.error(library.err);
         return { err: "config_bad_format" };

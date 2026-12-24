@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 import { type GaleLocalKey, galeStyles } from "@pistonite/celera";
-import { Body1Strong, JSXElement, Subtitle2, Title3, tokens } from "@fluentui/react-components";
+import { Body1Strong, type JSXElement, tokens } from "@fluentui/react-components";
 
 import { useStyleEngine } from "./styles.ts";
 

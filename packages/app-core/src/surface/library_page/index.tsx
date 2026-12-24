@@ -1,13 +1,12 @@
 // oxlint-disable react/jsx-max-depth
 import { useRef, useState } from "react";
 import { ResizeLayout, useTranslation } from "@pistonite/celera";
-import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, Body1, Body1Strong, Button, List, MessageBar, MessageBarActions, MessageBarBody, MessageBarTitle, Tab, TabList } from "@fluentui/react-components";
+import { Body1, Button, List, MessageBar, MessageBarActions, MessageBarBody, Tab, TabList } from "@fluentui/react-components";
 import { Color24Regular, Edit24Regular, PaintBrush24Regular } from "@fluentui/react-icons";
 import { useWindowSize } from "@uidotdev/usehooks";
 
 import { useLibraryStore } from "#store";
-import { useStyleEngine, ColorCube, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend, PaletteListItem } from "#ui";
-import { useCallbackRef } from "use-callback-ref";
+import { useStyleEngine, Window, WindowContent, WindowBar, ColorPicker, WindowTitle, ColorListItem, PaletteLegend, PaletteListItem } from "#ui";
 import { NUM_PALETTE_COLORS } from "pistcon-core";
 
 const EDITING_PALETTE_PAGE_COLOR_INDEX = {
