@@ -46,7 +46,7 @@ export interface PistconLibraryConfigColors {
     palettes: PistconPaletteConfig[];
 }
 
-const CONFIG_VERSION = 2;
+export const CONFIG_VERSION = 2;
 
 export const configLoad = (version: number, config: PistconLibraryConfigData): PistconResult<PistconLibrary> => {
     if (version !== CONFIG_VERSION) {

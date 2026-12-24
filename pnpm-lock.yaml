@@ -309,6 +309,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      js-yaml:
+        specifier: 'catalog:'
+        version: 5.6.1
       mono-dev:
         specifier: 'catalog:'
         version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/f10015244cef48c67ab783d0cb5b270553326709(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.5.1)(yaml@2.9.1)

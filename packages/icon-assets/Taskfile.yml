@@ -9,7 +9,9 @@ includes:
 tasks:
   check:
     - task: ecma:check
+    - node scripts/format.js
   fix:
     - task: ecma:fix
+    - node scripts/format.js --fix
   test:
     - task: ecma:test

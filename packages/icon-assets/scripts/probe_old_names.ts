@@ -50,11 +50,11 @@ for (const { name, hash } of oldIcons) {
 }
 
 const entries = Object.entries(map);
-entries.sort(([k1],[k2]) => k1.localeCompare(k2));
+entries.sort(([k1], [k2]) => k1.localeCompare(k2));
 console.log("{");
 if (entries.length) {
     let i = 0;
-    for (; i < entries.length-1; i++) {
+    for (; i < entries.length - 1; i++) {
         console.log(`    ${JSON.stringify(entries[i][0])}: ${JSON.stringify(entries[i][1])},`);
     }
     console.log(`    ${JSON.stringify(entries[i][0])}: ${JSON.stringify(entries[i][1])}`);
