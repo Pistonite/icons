@@ -16,7 +16,7 @@ export const Picos = {
     // each control code divides the current block into 4 half sized blocks:
     // a b
     // c d
-    
+
     /** Quadrant a == b == c == d */
     ControlDiv4One: 0b01111,
 
