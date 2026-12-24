@@ -31,6 +31,7 @@ export const Colors = {
     DarkGold: defineColor("cfa240", "000000"),
     UltraRed: defineColor("633830", "f0673a"),
     FuseBlue: defineColor("2a767d", "59ffff"),
+
     ForestGreen: defineColor("2a767d", "5fb01e"),
     PowerRed: defineColor("633830", "cd3822"),
     ZoraBlue: defineColor("2a617d", "06d3e9"),

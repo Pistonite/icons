@@ -200,6 +200,9 @@ catalogs:
     fast-png:
       specifier: ^8.0.0
       version: 8.0.0
+    js-yaml:
+      specifier: ^5.6.1
+      version: 5.6.1
     mono-dev:
       specifier: github:Pistonight/mono-dev#dist
       version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/3c4fef058adf2e3b29df0fe5e16b2cb7b737a0be
@@ -340,9 +343,15 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      js-yaml:
+        specifier: 'catalog:'
+        version: 5.6.1
       mono-dev:
         specifier: 'catalog:'
         version: https://codeload.github.com/Pistonight/mono-dev/tar.gz/3c4fef058adf2e3b29df0fe5e16b2cb7b737a0be(@babel/runtime@7.29.17)(@types/node@26.6.12)(prettier@3.10.2)(rolldown@1.4.0)(yaml@2.9.1)
+      pistcon-assets:
+        specifier: workspace:*
+        version: link:../icon-assets
       pistcon-core:
         specifier: workspace:*
         version: link:../icon-core
@@ -2105,8 +2114,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsdom@31.2.0:
@@ -4297,7 +4306,7 @@ snapshots:
       function-once: 3.0.1
       import-meta-resolve: 4.2.0
       is-binary-path: 3.0.0
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       json-sorted-stringify: 1.0.2
       json5: 2.2.3
       kasi: 2.0.1
@@ -4942,7 +4951,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
       argparse: 3.0.4
 
@@ -5096,7 +5105,7 @@ snapshots:
       eslint-plugin-react-hooks: 7.1.1(eslint@10.17.0)
       eslint-plugin-react-refresh: 0.5.8(eslint@10.17.0)
       globals: 17.15.0
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       jsdom: 31.2.0
       oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint: 7.0.2009

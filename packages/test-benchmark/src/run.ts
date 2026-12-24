@@ -14,10 +14,11 @@
  *   Goes over all images multiple times
  */
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import url from "node:url";
 import path from "node:path";
 
-import YAML from "js-yaml";
+import * as YAML from "js-yaml";
 
 import {
     base64Decode,
@@ -28,7 +29,7 @@ import {
     pngEncode,
     RgbaArray,
 } from "pistcon-core";
-import { type BenchmarkResult, type Dataset, DATASETS, saveBytes, saveRgba } from "./common.ts";
+import { type BenchmarkResult, type Dataset, saveBytes, saveRgba } from "./common.ts";
 
 const NOISE_IMAGES = 64;
 
@@ -45,10 +46,11 @@ const BENCHMARKS = [
 const main = () => {
     const iconsDataset: Uint8Array[] = [];
     for (const configFile of ["pistcon-assets/icons.yaml", "pistcon-assets/modifiers.yaml"]) {
-        const data = YAML.load(url.fileURLToPath(import.meta.resolve(configFile))) as Record<
-            string,
-            { data: string }
-        >;
+        const configData = fs.readFileSync(
+            url.fileURLToPath(import.meta.resolve(configFile)),
+            "utf-8",
+        );
+        const data = YAML.load(configData) as Record<string, { data: string }>;
         for (const name in data) {
             const encodedPico = base64Decode(data[name].data);
             if (encodedPico.err) {
@@ -60,11 +62,9 @@ const main = () => {
         }
     }
     prepareDataset("icons", iconsDataset);
+    runBenchmarks("icons");
     prepareDataset("noise", createNoise());
-
-    for (const dataset of DATASETS) {
-        runBenchmarks(dataset);
-    }
+    runBenchmarks("noise");
 };
 
 const createNoise = (): Uint8Array[] => {
@@ -140,8 +140,7 @@ const prepareDataset = (dataset: Dataset, encodedImagePicos: Uint8Array[]) => {
 const runBenchmarks = (dataset: Dataset) => {
     // the widths have to be known before the results are
     const widths = [Math.max(...BENCHMARKS.map(({ length }) => length)), 8, 8, 8, 6];
-    console.log();
-    console.log(formatRow(["benchmark", "P50", "P75", "P95", "passes"], widths));
+    console.log(formatRow(["", "P50", "P75", "P95", "passes"], widths));
     for (const name of BENCHMARKS) {
         // the line can only be replaced in a terminal
         if (process.stdout.isTTY) {
