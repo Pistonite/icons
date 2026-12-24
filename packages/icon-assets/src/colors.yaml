@@ -11,10 +11,17 @@ colors:
   - { name: naboris_orange,  outline: '#8c5e28', fill: '#fdfdfd' }
   - { name: ruta_blue,       outline: '#69a2d5', fill: '#fdfdfd' }
   - { name: rudania_red,     outline: '#d57b69', fill: '#fdfdfd' }
+  - { name: spirit_purple,   outline: '#613b75', fill: '#fdfdfd' }
   - { name: light_gold,      outline: '#cfa240', fill: '#ffd700' }
   - { name: dark_gold,       outline: '#cfa240', fill: '#000000' }
   - { name: ultra_red,       outline: '#633830', fill: '#f0673a' }
   - { name: fuse_blue,       outline: '#2a767d', fill: '#59ffff' }
+  - { name: forest_green,    outline: '#2a767d', fill: '#5fb01e' }
+  - { name: power_red,       outline: '#633830', fill: '#cd3822' }
+  - { name: zora_blue,       outline: '#2a617d', fill: '#06d3e9' }
+  - { name: heavy_purple,    outline: '#cfa240', fill: '#001a8e' }
+  - { name: rusty_gray,      outline: '#4e4d4b', fill: '#8a8a8a' }
+  - { name: marble_white,    outline: '#979995', fill: '#d6d9d3' }
 
 palettes:
   - { name: standard_blue,   colors: [ standard_blue,   standard_blue,   standard_blue,   standard_blue   ] }
@@ -34,3 +41,9 @@ palettes:
   - { name: dark_gold,       colors: [ dark_gold,       dark_gold,       dark_gold,       dark_gold       ] }
   - { name: ultra_red,       colors: [ ultra_red,       ultra_red,       ultra_red,       ultra_red       ] }
   - { name: fuse_blue,       colors: [ fuse_blue,       fuse_blue,       fuse_blue,       fuse_blue       ] }
+  - { name: power_red,       colors: [ power_red,       power_red,       power_red,       power_red       ] }
+  - { name: forest_emerald,  colors: [ light_gold,      forest_green,    forest_green,    medoh_green     ] }
+  - { name: goron_ruby,      colors: [ light_gold,      power_red,       power_red,       rudania_red     ] }
+  - { name: zora_sapphire,   colors: [ light_gold,      zora_blue,       zora_blue,       ruta_blue       ] }
+  - { name: bomb_purple,     colors: [ light_gold,      heavy_purple,    heavy_purple,    spirit_purple   ] }
+  - { name: pedestal_white,  colors: [ marble_white,    deep_orange,     deep_orange,     marble_white    ] }

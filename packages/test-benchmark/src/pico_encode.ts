@@ -1,6 +1,5 @@
 import { picoEncode } from "pistcon-core";
-import { getDataset, loadPalette, loadRgba, runBenchmark } from "./common.ts";
+import { getDataset, loadRgba, runBenchmark } from "./common.ts";
 
 const dataset = getDataset();
-const palette = loadPalette(dataset);
-runBenchmark(loadRgba(dataset), (rgba) => picoEncode(rgba, palette));
+runBenchmark(loadRgba(dataset), picoEncode);

@@ -16,9 +16,9 @@
     },
     "exports": {
         ".": "./src/index.ts",
-        "./config.json": "./config.json",
-        "./icons.json": "./icons.json",
-        "./modifiers.json": "./modifiers.json"
+        "./colors.yaml": "./src/colors.yaml",
+        "./icons.yaml": "./src/icons.yaml",
+        "./modifiers.yaml": "./src/modifiers.yaml"
     },
     "imports": {}
 }

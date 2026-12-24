@@ -1,8 +1,8 @@
 /**
  * Encode the PNGs in png/icons and png/modifiers (drawn with the "dev" palette)
- * to NIB, and write icons.json and modifiers.json.
+ * to PICO, and write src/icons.yaml and src/modifiers.yaml.
  *
- * Tags already in the JSON files are kept. Entries without a PNG are removed.
+ * Tags already in the YAML files are kept. Comments are not. Entries without a PNG are removed.
  *
  * Usage (from packages/icon-assets): bun scripts/from_png.ts
  */
@@ -10,47 +10,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import CONFIG from "../config.json";
-import {
-    nibFromRgba,
-    pngDecode,
-    rgbaFromCss,
-    type PistconColor,
-    type PistconColorData,
-    type PistconIconData,
-    type PistconPalette,
-    type RgbaArray,
-} from "pistcon-core";
+import { base64Encode, DEV_PALETTE, picoEncode, pngDecode, type RgbaArray } from "pistcon-core";
 
-const mapColor = ({outline, fill}: PistconColorData): PistconColor => {
-    return {
-        outline: rgbaFromCss(outline),
-        fill: rgbaFromCss(fill),
-    };
-}
+import ICONS from "../src/icons.yaml";
+import MODIFIERS from "../src/modifiers.yaml";
 
-const DEV_PALETTE_DATA = CONFIG.palettes.find((x)=>x.name === "dev");
-if (!DEV_PALETTE_DATA) {
-    throw new Error("Cannot find dev palette");
-}
-
-const DEV_PALETTE: PistconPalette = {
-    data: DEV_PALETTE_DATA.colors.map((name) => {
-        const color = CONFIG.colors.find((x) => x.name === name);
-        if (!color) {
-            throw new Error(`Cannot find color ${name} in dev palette`);
-        }
-        return mapColor(color);
-    }),
-};
-
-const DEV_COLORS = DEV_PALETTE.data.flatMap((c) => (c ? [c.outline, c.fill] : []));
+const DEV_COLORS: number[] = DEV_PALETTE.flatMap((c) => [c.outline, c.fill]);
 
 /** Max difference per channel for a pixel to be snapped to a palette color */
 const SNAP_TOLERANCE = 2;
 
-/** The icon name is the key in the JSON file */
-type IconEntry = Omit<PistconIconData, "name">;
+/** Content of the YAML file. The icon name is the key. Hand-written entries can be incomplete */
+type Entries = Record<string, { tags?: string[] | null } | null>;
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
@@ -84,15 +55,10 @@ const normalizeColors = (file: string, rgba: RgbaArray) => {
     }
 };
 
-const readEntries = (jsonPath: string): Record<string, IconEntry> => {
-    const content = fs.existsSync(jsonPath) ? fs.readFileSync(jsonPath, "utf-8").trim() : "";
-    return content ? JSON.parse(content) : {};
-};
+const yamlString = (s: string): string => `'${s.replaceAll("'", "''")}'`;
 
-const encodeDir = (pngDir: string, jsonFile: string) => {
-    const jsonPath = path.join(ROOT, jsonFile);
-    const existing = readEntries(jsonPath);
-    const entries: Record<string, IconEntry> = {};
+const encodeDir = (pngDir: string, yamlFile: string, existing: Entries | null | undefined) => {
+    let yaml = "";
 
     const files = fs
         .readdirSync(path.join(ROOT, pngDir))
@@ -105,20 +71,24 @@ const encodeDir = (pngDir: string, jsonFile: string) => {
             throw new Error(`${label}: ${rgba.err}`);
         }
         normalizeColors(label, rgba.val);
-        const nib = nibFromRgba(rgba.val, DEV_PALETTE);
-        if (nib.err) {
-            throw new Error(`${label}: ${nib.err}`);
+        const pico = picoEncode(rgba.val, DEV_PALETTE);
+        if (pico.err) {
+            throw new Error(`${label}: ${pico.err}`);
+        }
+        const data = base64Encode(pico.val);
+        if (data.err) {
+            throw new Error(`${label}: ${data.err}`);
         }
         const name = path.basename(file, ".png");
-        entries[name] = {
-            tags: existing[name]?.tags ?? [],
-            nibBase64String: Buffer.from(nib.val).toString("base64"),
-        };
+        const tags = existing?.[name]?.tags ?? [];
+        yaml += `${name}:\n`;
+        yaml += `  tags: [${tags.map(yamlString).join(", ")}]\n`;
+        yaml += `  data: ${yamlString(data.val)}\n`;
     }
 
-    fs.writeFileSync(jsonPath, JSON.stringify(entries, null, 4) + "\n");
-    console.log(`${jsonFile}: ${files.length} entries`);
+    fs.writeFileSync(path.join(ROOT, yamlFile), yaml);
+    console.log(`${yamlFile}: ${files.length} entries`);
 };
 
-encodeDir("png/icons", "icons.json");
-encodeDir("png/modifiers", "modifiers.json");
+encodeDir("png/icons", "src/icons.yaml", ICONS as Entries | null);
+encodeDir("png/modifiers", "src/modifiers.yaml", MODIFIERS as Entries | null);

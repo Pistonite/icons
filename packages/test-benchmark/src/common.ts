@@ -5,6 +5,7 @@ import path from "node:path";
 import {
     base64Decode,
     base64Encode,
+    DEV_PALETTE,
     ICON_SIZE,
     type PistconPalette,
     type PistconResult,
@@ -16,7 +17,7 @@ export const DATASETS = ["icons", "noise"] as const;
 export type Dataset = (typeof DATASETS)[number];
 
 /** Name of a file in the directory of the dataset, without the extension */
-export type DataName = "pico_encoded" | "raw_rgba" | "png_rgba" | "png_indexed" | "nib_encoded";
+export type DataName = "pico_encoded" | "raw_rgba" | "png_rgba" | "png_indexed";
 
 /**
  * What a benchmark process prints to stdout as JSON. Times are microseconds per image,
@@ -34,7 +35,7 @@ export interface BenchmarkResult {
 const WARMUP_MS = 1000;
 const MEASURE_MS = 2000;
 
-const DATA_DIR = path.join(import.meta.dirname, "../data");
+const DATA_DIR = path.resolve(import.meta.dirname, "../data");
 const dataPath = (dataset: Dataset, name: string) => path.join(DATA_DIR, dataset, `${name}.json`);
 
 export const unwrap = <T>(result: PistconResult<T>): T => {
@@ -46,31 +47,32 @@ export const unwrap = <T>(result: PistconResult<T>): T => {
 
 // === data files
 
-const saveJson = (dataset: Dataset, name: string, json: string) => {
+/** Save each data as a base64 string */
+export const saveBytes = (dataset: Dataset, name: DataName, data: Uint8Array[]) => {
+    const encoded: string[] = [];
+    for (const d of data) {
+        const e = base64Encode(d);
+        if (e.err) {
+            throw new Error("failed to encode dataset to base64: " + dataset + "/" + name);
+        }
+        encoded.push(e.val);
+    }
     const file = dataPath(dataset, name);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, json);
-};
-
-export const savePalette = (dataset: Dataset, palette: PistconPalette) => {
-    saveJson(dataset, "palette", JSON.stringify(palette));
-};
-
-export const loadPalette = (dataset: Dataset): PistconPalette => {
-    const json = fs.readFileSync(dataPath(dataset, "palette"), "utf-8");
-    const palette: PistconPalette = JSON.parse(json);
-    return palette;
-};
-
-/** Save each image as a base64 string */
-export const saveBytes = (dataset: Dataset, name: DataName, images: Uint8Array[]) => {
-    const encoded = images.map((bytes) => unwrap(base64Encode(bytes)));
-    saveJson(dataset, name, JSON.stringify(encoded, null, 4));
+    fs.writeFileSync(file, JSON.stringify(encoded, null, 4));
 };
 
 export const loadBytes = (dataset: Dataset, name: DataName): Uint8Array[] => {
     const encoded: string[] = JSON.parse(fs.readFileSync(dataPath(dataset, name), "utf-8"));
-    return encoded.map((x) => unwrap(base64Decode(x)));
+    const bytes: Uint8Array[] = [];
+    for (const e of encoded) {
+        const d = base64Decode(e);
+        if (d.err) {
+            throw new Error("failed to decode dataset to base64: " + dataset + "/" + name);
+        }
+        bytes.push(d.val);
+    }
+    return bytes;
 };
 
 export const saveRgba = (dataset: Dataset, images: RgbaArray[]) => {
@@ -99,12 +101,15 @@ export const getDataset = (): Dataset => {
 };
 
 /** Measure running `execute` on all the images, and report the result to the driver */
-export const runBenchmark = <T>(images: T[], execute: (image: T) => PistconResult<unknown>) => {
+export const runBenchmark = <T>(
+    images: T[],
+    execute: (image: T, palette: PistconPalette) => PistconResult<unknown>,
+) => {
     // returns the time in ms
     const runPass = (): number => {
         const start = performance.now();
         for (const image of images) {
-            const { err } = execute(image);
+            const { err } = execute(image, DEV_PALETTE);
             if (err) {
                 throw new Error(err);
             }

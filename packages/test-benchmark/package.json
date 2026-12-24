@@ -9,7 +9,9 @@
     },
     "devDependencies": {
         "pistcon-core": "workspace:*",
+        "pistcon-assets": "workspace:*",
         "@types/node": "catalog:",
+        "js-yaml": "catalog:",
         "mono-dev": "catalog:"
     },
     "imports": {}

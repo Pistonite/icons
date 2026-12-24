@@ -128,7 +128,7 @@ export const configConvertPalette = (
         }
         data[i] = colorRegistry[colorName];
     }
-    return { val: { data } };
+    return { val: data };
 };
 
 /** Color definition in the config file */

@@ -14,31 +14,26 @@
  *   Goes over all images multiple times
  */
 import { spawnSync } from "node:child_process";
+import url from "node:url";
 import path from "node:path";
 
+import YAML from "js-yaml";
+
 import {
-    nibFromRgba,
-    nibToRgba,
+    base64Decode,
+    DEV_PALETTE,
+    ICON_SIZE,
     picoDecode,
-    pngDecode,
+    picoEncode,
     pngEncode,
-    type RgbaArray,
+    RgbaArray,
 } from "pistcon-core";
-import {
-    type BenchmarkResult,
-    type Dataset,
-    DATASETS,
-    saveBytes,
-    savePalette,
-    saveRgba,
-    unwrap,
-} from "./common.ts";
-import { loadPicos, loadSourcePalette } from "./source.ts";
+import { type BenchmarkResult, type Dataset, DATASETS, saveBytes, saveRgba } from "./common.ts";
+
+const NOISE_IMAGES = 64;
 
 /** Each one is a file in this directory */
 const BENCHMARKS = [
-    "nib_decode",
-    "nib_encode",
     "png_decode_rgba",
     "png_decode_indexed",
     "png_encode_rgba",
@@ -47,69 +42,120 @@ const BENCHMARKS = [
     "pico_encode",
 ];
 
-/** The first column is aligned to the left, and the rest to the right */
-const formatRow = (row: string[], widths: number[]): string =>
-    row.map((cell, i) => (i ? cell.padStart(widths[i]) : cell.padEnd(widths[i]))).join("  ");
-
-const printTable = (table: string[][]) => {
-    const widths = table[0].map((_, i) => Math.max(...table.map((row) => row[i].length)));
-    for (const row of table) {
-        console.log(formatRow(row, widths));
+const main = () => {
+    const iconsDataset: Uint8Array[] = [];
+    for (const configFile of ["pistcon-assets/icons.yaml", "pistcon-assets/modifiers.yaml"]) {
+        const data = YAML.load(url.fileURLToPath(import.meta.resolve(configFile))) as Record<
+            string,
+            { data: string }
+        >;
+        for (const name in data) {
+            const encodedPico = base64Decode(data[name].data);
+            if (encodedPico.err) {
+                throw new Error(
+                    `failed to base64-decode "${name}" from config file "${configFile}"`,
+                );
+            }
+            iconsDataset.push(encodedPico.val);
+        }
     }
-    console.log();
+    prepareDataset("icons", iconsDataset);
+    prepareDataset("noise", createNoise());
+
+    for (const dataset of DATASETS) {
+        runBenchmarks(dataset);
+    }
 };
 
-const prepare = (dataset: Dataset) => {
-    const palette = loadSourcePalette();
-    const picos = loadPicos(dataset, palette);
-    if (!picos.length) {
-        throw new Error(`no images to benchmark in ${dataset}`);
+const createNoise = (): Uint8Array[] => {
+    // prettier-ignore
+    const colorChoices = [
+        DEV_PALETTE[0].outline, DEV_PALETTE[0].fill,
+        DEV_PALETTE[1].outline, DEV_PALETTE[1].fill,
+        DEV_PALETTE[2].outline, DEV_PALETTE[2].fill,
+        DEV_PALETTE[3].outline, DEV_PALETTE[3].fill,
+        0,
+    ];
+    // fixed seed, so every run has the same images
+    let seed = 1;
+    const nextColor = () => {
+        seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+        return colorChoices[(seed >>> 16) % colorChoices.length];
+    };
+    const out: Uint8Array[] = [];
+    for (let i = 0; i < NOISE_IMAGES; i++) {
+        const data = Uint32Array.from({ length: ICON_SIZE * ICON_SIZE }, nextColor);
+        const encoded = picoEncode(new RgbaArray(ICON_SIZE, data), DEV_PALETTE);
+        if (encoded.err) {
+            throw new Error("failed to encode noise image: " + encoded.err);
+        }
+        out.push(encoded.val);
+    }
+    return out;
+};
+
+const prepareDataset = (dataset: Dataset, encodedImagePicos: Uint8Array[]) => {
+    if (!encodedImagePicos.length) {
+        throw new Error(`no image in dataset "${dataset}"`);
     }
 
-    // everything else is created from the decoded pico, so all formats have the same pixels
-    const rgbas = picos.map((pico) => unwrap(picoDecode(pico, palette)));
-    const pngRgbas = rgbas.map((rgba) => unwrap(pngEncode(rgba, false)));
-    const pngIndexeds = rgbas.map((rgba) => unwrap(pngEncode(rgba, true)));
-    const nibs = rgbas.map((rgba) => unwrap(nibFromRgba(rgba, palette)));
-
-    // the times are meaningless if the formats don't decode to the same images
-    const check = (name: string, decoded: RgbaArray[]) => {
-        for (const [i, { data }] of decoded.entries()) {
-            if (data.some((px, j) => px !== rgbas[i].data[j])) {
-                throw new Error(`${name} image ${i} is different after decoding`);
-            }
+    const rgbaBytes: RgbaArray[] = [];
+    const pngRgbas: Uint8Array[] = [];
+    const pngIndexeds: Uint8Array[] = [];
+    for (const encodedPico of encodedImagePicos) {
+        const rgba = picoDecode(encodedPico, DEV_PALETTE);
+        if (rgba.err) {
+            throw new Error("error decoding pico to rgba: " + rgba.err);
         }
-    };
-    check(
-        "png_rgba",
-        pngRgbas.map((png) => unwrap(pngDecode(png))),
-    );
-    check(
-        "png_indexed",
-        pngIndexeds.map((png) => unwrap(pngDecode(png))),
-    );
-    check(
-        "nib",
-        nibs.map((nib) => unwrap(nibToRgba(nib, palette))),
-    );
+        rgbaBytes.push(rgba.val);
+        const pngRgba = pngEncode(rgba.val, false);
+        if (pngRgba.err) {
+            throw new Error("error encoding rgba to png (rgba): " + pngRgba.err);
+        }
+        const pngIndexed = pngEncode(rgba.val, true);
+        if (pngIndexed.err) {
+            throw new Error("error encoding rgba to png (indexed): " + pngIndexed.err);
+        }
+        pngRgbas.push(pngRgba.val);
+        pngIndexeds.push(pngIndexed.val);
+    }
 
-    savePalette(dataset, palette);
-    saveRgba(dataset, rgbas);
-    saveBytes(dataset, "pico_encoded", picos);
+    saveRgba(dataset, rgbaBytes);
+    saveBytes(dataset, "pico_encoded", encodedImagePicos);
     saveBytes(dataset, "png_rgba", pngRgbas);
     saveBytes(dataset, "png_indexed", pngIndexeds);
-    saveBytes(dataset, "nib_encoded", nibs);
 
     const averageSize = (images: Uint8Array[]) =>
         (images.reduce((sum, { length }) => sum + length, 0) / images.length).toFixed(1);
-    console.log(`=== ${dataset} (${picos.length} images)\n`);
+    console.log(`=== ${dataset} (${encodedImagePicos.length} images)`);
     printTable([
-        ["format", "average size (bytes)"],
-        ["nib", averageSize(nibs)],
-        ["png_rgba", averageSize(pngRgbas)],
-        ["png_indexed", averageSize(pngIndexeds)],
-        ["pico", averageSize(picos)],
+        ["FORMAT", "AVG SIZE"],
+        ["png_rgba", averageSize(pngRgbas) + " bytes"],
+        ["png_indexed", averageSize(pngIndexeds) + " bytes"],
+        ["pico", averageSize(encodedImagePicos) + " bytes"],
     ]);
+};
+
+/** Run all benchmarks, and print each row of the table as soon as it's done */
+const runBenchmarks = (dataset: Dataset) => {
+    // the widths have to be known before the results are
+    const widths = [Math.max(...BENCHMARKS.map(({ length }) => length)), 8, 8, 8, 6];
+    console.log();
+    console.log(formatRow(["benchmark", "P50", "P75", "P95", "passes"], widths));
+    for (const name of BENCHMARKS) {
+        // the line can only be replaced in a terminal
+        if (process.stdout.isTTY) {
+            process.stdout.write(`${formatRow([name], widths)}  (running...)`);
+        }
+        const { p50, p75, p95, passes } = runInNewProcess(name, dataset);
+        if (process.stdout.isTTY) {
+            // go to the start of the line and clear it
+            process.stdout.write("\r\x1b[2K");
+        }
+        const times = [p50, p75, p95].map((time) => time.toFixed(2) + "us");
+        console.log(formatRow([name, ...times, `${passes}`], widths));
+    }
+    console.log();
 };
 
 const runInNewProcess = (name: string, dataset: Dataset): BenchmarkResult => {
@@ -125,29 +171,17 @@ const runInNewProcess = (name: string, dataset: Dataset): BenchmarkResult => {
     return result;
 };
 
-/** Run all benchmarks, and print each row of the table as soon as it's done */
-const runBenchmarks = (dataset: Dataset) => {
-    // the widths have to be known before the results are
-    const widths = [Math.max(...BENCHMARKS.map(({ length }) => length)), 8, 8, 8, 6];
-    console.log("time per image (us), from passes over all images\n");
-    console.log(formatRow(["benchmark", "P50", "P75", "P95", "passes"], widths));
-    for (const name of BENCHMARKS) {
-        // the line can only be replaced in a terminal
-        if (process.stdout.isTTY) {
-            process.stdout.write(`${formatRow([name], widths)}  (running...)`);
-        }
-        const { p50, p75, p95, passes } = runInNewProcess(name, dataset);
-        if (process.stdout.isTTY) {
-            // go to the start of the line and clear it
-            process.stdout.write("\r\x1b[2K");
-        }
-        const times = [p50, p75, p95].map((time) => time.toFixed(2));
-        console.log(formatRow([name, ...times, `${passes}`], widths));
+const formatRow = (row: string[], widths: number[]): string => {
+    // The first column is aligned to the left, and the rest to the right
+    return row.map((cell, i) => (i ? cell.padStart(widths[i]) : cell.padEnd(widths[i]))).join("  ");
+};
+
+const printTable = (table: string[][]) => {
+    const widths = table[0].map((_, i) => Math.max(...table.map((row) => row[i].length)));
+    for (const row of table) {
+        console.log(formatRow(row, widths));
     }
     console.log();
 };
 
-for (const dataset of DATASETS) {
-    prepare(dataset);
-    runBenchmarks(dataset);
-}
+main();
