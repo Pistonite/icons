@@ -4,7 +4,6 @@
     "private": true,
     "pistonight/mono-dev": {
         "lib": "node",
-        "oxlint": true,
         "nocheck": ["*.json", "*.yaml"]
     },
     "dependencies": {

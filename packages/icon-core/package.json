@@ -4,8 +4,7 @@
     "version": "0.0.0",
     "private": true,
     "pistonight/mono-dev": {
-        "lib": true,
-        "oxlint": true
+        "lib": true
     },
     "dependencies": {
         "@pistonite/pure": "catalog:",

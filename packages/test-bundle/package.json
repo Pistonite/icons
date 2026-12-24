@@ -3,8 +3,7 @@
     "type": "module",
     "private": true,
     "pistonight/mono-dev": {
-        "lib": true,
-        "oxlint": true
+        "lib": true
     },
     "devDependencies": {
         "@types/node": "catalog:",

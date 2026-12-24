@@ -4,7 +4,6 @@
     "private": true,
     "pistonight/mono-dev": {
         "lib": false,
-        "oxlint": true,
         "import.meta.env": {
             "COMMIT": true,
             "VERSION": "../../package.json"
@@ -18,8 +17,7 @@
         "@uidotdev/usehooks": "catalog:",
         "pistcon-core": "workspace:*",
         "react-colorful": "catalog:",
-        "zustand": "catalog:",
-        "use-callback-ref": "catalog:"
+        "zustand": "catalog:"
     },
     "peerDependencies": {
         "react": "catalog:",
