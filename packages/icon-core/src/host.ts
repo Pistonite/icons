@@ -1,7 +1,7 @@
 import type { Result, Void } from "@pistonite/pure/result";
 
 import type { PistconErr } from "#defs";
-import type { PistconLibraryConfig } from "#config";
+import type { PistconLibraryConfig, PistconLibraryConfigData } from "#config";
 
 export interface NativeHost {
     /** Import a PNG image to the maker. Return encoded PNG bytes */
@@ -21,7 +21,7 @@ export interface NativeHost {
     /** Save the loaded icon library to cache */
     saveIconLibraryConfigCached(config: PistconLibraryConfig): Promise<void>;
     /** Save the icon builtin library data (only called in local development mode) */
-    saveIconLibraryConfig(config: PistconLibraryConfig): Promise<Void<PistconErr>>;
+    saveIconLibraryConfig(config: PistconLibraryConfigData): Promise<Void<PistconErr>>;
 
     // TODO: config API
     // loadConfig()

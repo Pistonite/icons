@@ -11,13 +11,14 @@
     "devDependencies": {
         "@types/node": "catalog:",
         "pistcon-core": "workspace:",
+        "js-yaml": "catalog:",
         "mono-dev": "catalog:"
     },
     "exports": {
         ".": "./src/index.ts",
-        "./colors.yaml": "./src/colors.yaml",
-        "./icons.yaml": "./src/icons.yaml",
-        "./modifiers.yaml": "./src/modifiers.yaml"
+        "./colors": "./src/colors.yaml",
+        "./icons": "./src/icons.yaml",
+        "./modifiers": "./src/modifiers.yaml"
     },
     "imports": {}
 }

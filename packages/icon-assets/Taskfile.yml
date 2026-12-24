@@ -11,3 +11,5 @@ tasks:
     - task: ecma:check
   fix:
     - task: ecma:fix
+  test:
+    - task: ecma:test

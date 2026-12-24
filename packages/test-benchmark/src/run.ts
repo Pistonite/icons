@@ -45,7 +45,7 @@ const BENCHMARKS = [
 
 const main = () => {
     const iconsDataset: Uint8Array[] = [];
-    for (const configFile of ["pistcon-assets/icons.yaml", "pistcon-assets/modifiers.yaml"]) {
+    for (const configFile of ["pistcon-assets/icons", "pistcon-assets/modifiers"]) {
         const configData = fs.readFileSync(
             url.fileURLToPath(import.meta.resolve(configFile)),
             "utf-8",

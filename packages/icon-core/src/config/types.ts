@@ -1,8 +1,7 @@
-import type { Result } from "@pistonite/pure/result";
-
 import { rgbaFromCssStrict, base64Decode } from "#codec";
-import { NUM_PALETTE_COLORS, type PistconColor, type PistconErr, type PistconPalette } from "#defs";
+import { NUM_PALETTE_COLORS, type PistconResult, type PistconColor, type PistconPalette } from "#defs";
 
+/** Runtime data of the library */
 export interface PistconLibrary {
     colors: Record<string, PistconColor>;
     colorConfig: PistconColorConfig[];
@@ -13,35 +12,49 @@ export interface PistconLibrary {
     modifiers: Record<string, PistconIconData>;
 }
 
+/** Runtime data of an icon */
 export interface PistconIconData {
     /** Name of the icon */
     name: string;
     /** Tags of the icon */
     tags: string[];
-    /** Decoded icon NIB data */
-    nib: Uint8Array;
+    /** Decoded icon data */
+    data: Uint8Array;
 }
 
+/** Raw library data */
 export interface PistconLibraryConfig {
+    /** 
+     * Config version, used to evict stale cache in user's browsers
+     * The version field must be at the top of the JSON structure
+     */
     version: number;
+    /** Hash used to check for updates */
     sha256: string;
-    configJson: {
-        colors: PistconColorConfig[];
-        palettes: PistconPaletteConfig[];
-    };
+    /** Data of the library */
+    data: PistconLibraryConfigData;
+}
+
+export interface PistconLibraryConfigData {
+    colorsJson: PistconLibraryConfigColors;
     iconsJson: Record<string, PistconIconConfig>;
     modifiersJson: Record<string, PistconIconConfig>;
 }
 
-const CONFIG_VERSION = 1;
+export interface PistconLibraryConfigColors {
+    colors: PistconColorConfig[];
+    palettes: PistconPaletteConfig[];
+}
 
-export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary, PistconErr> => {
-    if (config?.version !== CONFIG_VERSION) {
+const CONFIG_VERSION = 2;
+
+export const configLoad = (version: number, config: PistconLibraryConfigData): PistconResult<PistconLibrary> => {
+    if (version !== CONFIG_VERSION) {
         return { err: "config_old_version" };
     }
-    const { configJson, iconsJson, modifiersJson } = config;
+    const { colorsJson, iconsJson, modifiersJson } = config;
     const colorRegistry: Record<string, PistconColor> = {};
-    for (const colorConfig of configJson.colors) {
+    for (const colorConfig of colorsJson.colors) {
         const color = configConvertColor(colorConfig);
         if (color.err) {
             return color;
@@ -49,7 +62,7 @@ export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary,
         colorRegistry[colorConfig.name] = color.val;
     }
     const paletteRegistry: Record<string, PistconPalette> = {};
-    for (const paletteConfig of configJson.palettes) {
+    for (const paletteConfig of colorsJson.palettes) {
         const palette = configConvertPalette(paletteConfig, colorRegistry);
         if (palette.err) {
             return palette;
@@ -59,10 +72,10 @@ export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary,
     const iconRegistry: Record<string, PistconIconData> = {};
     const tagRegistry = new Set<string>();
     for (const name in iconsJson) {
-        const { tags, nibBase64String } = iconsJson[name];
-        const nib = base64Decode(nibBase64String);
-        if (nib.err) {
-            return nib;
+        const { tags, data } = iconsJson[name];
+        const decoded = base64Decode(data);
+        if (decoded.err) {
+            return decoded;
         }
         for (const t of tags) {
             tagRegistry.add(t);
@@ -70,28 +83,27 @@ export const configLoad = (config: PistconLibraryConfig): Result<PistconLibrary,
         iconRegistry[name] = {
             name,
             tags,
-            nib: nib.val,
+            data: decoded.val,
         };
     }
     const modifierRegistry: Record<string, PistconIconData> = {};
     for (const name in modifiersJson) {
-        const { nibBase64String } = modifiersJson[name];
-        const nib = base64Decode(nibBase64String);
-        if (nib.err) {
-            return nib;
+        const decoded = base64Decode(modifiersJson[name].data);
+        if (decoded.err) {
+            return decoded;
         }
         modifierRegistry[name] = {
             name,
             tags: [],
-            nib: nib.val,
+            data: decoded.val,
         };
     }
     return {
         val: {
             colors: colorRegistry,
-            colorConfig: configJson.colors,
+            colorConfig: colorsJson.colors,
             palettes: paletteRegistry,
-            paletteConfig: configJson.palettes,
+            paletteConfig: colorsJson.palettes,
             tags: [...tagRegistry],
             icons: iconRegistry,
             modifiers: modifierRegistry,
@@ -103,7 +115,7 @@ export interface PistconIconConfig {
     /** Tags for this icon */
     tags: string[];
     /** Image data */
-    nibBase64String: string;
+    data: string;
 }
 
 export interface PistconPaletteConfig {
@@ -116,7 +128,7 @@ export interface PistconPaletteConfig {
 export const configConvertPalette = (
     paletteConfig: PistconPaletteConfig,
     colorRegistry: Record<string, PistconColor>,
-): Result<PistconPalette, PistconErr> => {
+): PistconResult<PistconPalette> => {
     if (paletteConfig.colors.length !== NUM_PALETTE_COLORS) {
         return { err: "config_bad_color_length" };
     }
@@ -143,7 +155,7 @@ export interface PistconColorConfig {
 
 export const configConvertColor = (
     colorConfig: PistconColorConfig,
-): Result<PistconColor, PistconErr> => {
+): PistconResult<PistconColor> => {
     const outline = rgbaFromCssStrict(colorConfig.outline);
     if (outline.err) {
         return outline;
