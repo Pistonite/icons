@@ -84,28 +84,38 @@ export const base64DecodeFallback = (x: string): Result<Uint8Array, PistconErr> 
     return { val: outLength === out.length ? out : out.slice(0, outLength) };
 };
 
-/** Same behavior as Uint8Array.prototype.toBase64 with the URL-safe alphabet and no padding */
 export const base64EncodeFallback = (x: Uint8Array): string => {
+    return base64EncodeFallbackImpl(x, ALPHABET_URL, false);
+};
+export const base64StandardEncodeFallback = (x: Uint8Array): string => {
+    return base64EncodeFallbackImpl(x, ALPHABET, true);
+};
+
+/** Same behavior as Uint8Array.prototype.toBase64 with the given alphabet and padding option */
+const base64EncodeFallbackImpl = (x: Uint8Array, alphabet: string, padding: boolean): string => {
     let out = "";
     const remainder = x.length % 3;
     const fullLength = x.length - remainder;
     for (let i = 0; i < fullLength; i += 3) {
         const chunk = (x[i] << 16) | (x[i + 1] << 8) | x[i + 2];
         out +=
-            ALPHABET_URL[chunk >> 18] +
-            ALPHABET_URL[(chunk >> 12) & 63] +
-            ALPHABET_URL[(chunk >> 6) & 63] +
-            ALPHABET_URL[chunk & 63];
+            alphabet[chunk >> 18] +
+            alphabet[(chunk >> 12) & 63] +
+            alphabet[(chunk >> 6) & 63] +
+            alphabet[chunk & 63];
     }
     if (remainder === 1) {
         const chunk = x[fullLength];
-        out += ALPHABET_URL[chunk >> 2] + ALPHABET_URL[(chunk << 4) & 63];
+        out += alphabet[chunk >> 2] + alphabet[(chunk << 4) & 63];
+        if (padding) {
+            out += "==";
+        }
     } else if (remainder === 2) {
         const chunk = (x[fullLength] << 8) | x[fullLength + 1];
-        out +=
-            ALPHABET_URL[chunk >> 10] +
-            ALPHABET_URL[(chunk >> 4) & 63] +
-            ALPHABET_URL[(chunk << 2) & 63];
+        out += alphabet[chunk >> 10] + alphabet[(chunk >> 4) & 63] + alphabet[(chunk << 2) & 63];
+        if (padding) {
+            out += "=";
+        }
     }
     return out;
 };
@@ -120,14 +130,24 @@ if (import.meta.vitest) {
             ["Zm8", [0x66, 0x6f]],
             ["Zm9v", [0x66, 0x6f, 0x6f]],
             ["-_-_", [0xfb, 0xff, 0xbf]],
+            ["-w", [0xfb]],
+            ["-_8", [0xfb, 0xff]],
         ])("should encode and decode %j", (encoded, bytes) => {
-            expect(base64EncodeFallback(new Uint8Array(bytes))).toEqual(encoded);
-            expect(base64DecodeFallback(encoded)).toEqual({ val: new Uint8Array(bytes) });
+            const data = new Uint8Array(bytes);
+            const standard = encoded
+                .replaceAll("-", "+")
+                .replaceAll("_", "/")
+                .padEnd(Math.ceil(encoded.length / 4) * 4, "=");
+            expect(base64EncodeFallback(data)).toEqual(encoded);
+            expect(base64StandardEncodeFallback(data)).toEqual(standard);
+            expect(base64DecodeFallback(encoded)).toEqual({ val: data });
+            expect(base64DecodeFallback(standard)).toEqual({ val: data });
         });
 
         it("should round trip large data with all byte values", () => {
             const data = Uint8Array.from({ length: 300_000 }, (_, i) => i & 0xff);
             expect(base64DecodeFallback(base64EncodeFallback(data))).toEqual({ val: data });
+            expect(base64DecodeFallback(base64StandardEncodeFallback(data))).toEqual({ val: data });
         });
 
         it("should reject non-ASCII characters", () => {
@@ -164,6 +184,9 @@ if (import.meta.vitest) {
                 const data = Uint8Array.from({ length }, (_, i) => (i * 167 + length) & 0xff);
                 expect(base64EncodeFallback(data)).toBe(
                     data.toBase64({ alphabet: "base64url", omitPadding: true }),
+                );
+                expect(base64StandardEncodeFallback(data)).toBe(
+                    data.toBase64({ alphabet: "base64", omitPadding: false }),
                 );
             }
         });

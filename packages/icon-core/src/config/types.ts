@@ -1,5 +1,10 @@
 import { rgbaFromCssStrict, base64Decode } from "#codec";
-import { NUM_PALETTE_COLORS, type PistconResult, type PistconColor, type PistconPalette } from "#defs";
+import {
+    NUM_PALETTE_COLORS,
+    type PistconResult,
+    type PistconColor,
+    type PistconPalette,
+} from "#defs";
 
 /** Runtime data of the library */
 export interface PistconLibrary {
@@ -24,7 +29,7 @@ export interface PistconIconData {
 
 /** Raw library data */
 export interface PistconLibraryConfig {
-    /** 
+    /**
      * Config version, used to evict stale cache in user's browsers
      * The version field must be at the top of the JSON structure
      */
@@ -48,7 +53,10 @@ export interface PistconLibraryConfigColors {
 
 export const CONFIG_VERSION = 2;
 
-export const configLoad = (version: number, config: PistconLibraryConfigData): PistconResult<PistconLibrary> => {
+export const configLoad = (
+    version: number,
+    config: PistconLibraryConfigData,
+): PistconResult<PistconLibrary> => {
     if (version !== CONFIG_VERSION) {
         return { err: "config_old_version" };
     }

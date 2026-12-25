@@ -2,7 +2,12 @@ import type { Result } from "@pistonite/pure/result";
 
 import type { PistconErr } from "#defs";
 
-import { base64DecodeFallback, base64EncodeFallback, detectAlphabet } from "./base64_fallback.ts";
+import {
+    base64DecodeFallback,
+    base64EncodeFallback,
+    base64StandardEncodeFallback,
+    detectAlphabet,
+} from "./base64_fallback.ts";
 
 /**
  * If the runtime has native Uint8Array base64 support (baseline September 2025).
@@ -36,6 +41,20 @@ export const base64Encode = (x: Uint8Array): Result<string, PistconErr> => {
             val: UINT8ARRAY_BASE64_SUPPORTED
                 ? x.toBase64({ alphabet: "base64url", omitPadding: true })
                 : base64EncodeFallback(x),
+        };
+    } catch (e) {
+        console.error(e);
+        return { err: "base64_encode" };
+    }
+};
+
+/** Encode bytes as a standard base64 string, with padding. */
+export const base64StandardEncode = (x: Uint8Array): Result<string, PistconErr> => {
+    try {
+        return {
+            val: UINT8ARRAY_BASE64_SUPPORTED
+                ? x.toBase64({ alphabet: "base64", omitPadding: false })
+                : base64StandardEncodeFallback(x),
         };
     } catch (e) {
         console.error(e);

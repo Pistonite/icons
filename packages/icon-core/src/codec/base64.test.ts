@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "mono-dev/vitest";
 
-import { base64Decode, base64Encode } from "./base64.ts";
+import { base64Decode, base64Encode, base64StandardEncode } from "./base64.ts";
 
 describe("base64Encode", () => {
     it.each([
@@ -17,6 +17,17 @@ describe("base64Encode", () => {
     it("should only encode the viewed part of a buffer", () => {
         const view = new Uint8Array([0, 0x66, 0x6f, 0x6f, 0]).subarray(1, 4);
         expect(base64Encode(view)).toEqual({ val: "Zm9v" });
+    });
+});
+
+describe("base64StandardEncode", () => {
+    it.each([
+        ["", []],
+        ["Zg==", [0x66]],
+        ["+/+/", [0xfb, 0xff, 0xbf]],
+        ["+/8=", [0xfb, 0xff]],
+    ])("should encode to standard alphabet with padding: %j", (encoded, bytes) => {
+        expect(base64StandardEncode(new Uint8Array(bytes))).toEqual({ val: encoded });
     });
 });
 

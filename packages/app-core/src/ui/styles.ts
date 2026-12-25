@@ -8,18 +8,21 @@ import {
     galeLayoutStyles,
     galeColorStyles,
     galeOStyles,
+    galeDStyles,
 } from "@pistonite/celera";
 
 const PROJECT_STYLES = galeStyles({
     ...galeLayoutStyles,
     ...galeFlexStyles,
     ...galeOStyles,
+    ...galeDStyles,
     ...galeGapStyles([4, 6, 32], {}),
     ...galePadStyles([4, 8, 16], {}),
     ...galeColorStyles({
         toolbar1: tokens.colorNeutralBackground3,
         toolbar2: tokens.colorNeutralBackground2,
-        toolbar3: tokens.colorNeutralBackground1Hover,
+        toolbar3: tokens.colorNeutralBackground1,
+        toolbar4: tokens.colorNeutralBackground1Hover,
     }),
     "list-container": {
         ":hover": {
@@ -41,7 +44,3 @@ const PROJECT_STYLES = galeStyles({
 });
 type G = {} & keyof typeof PROJECT_STYLES;
 export const useStyleEngine = gale<G>(PROJECT_STYLES);
-
-// const DISPLAY_MODES = ["normal", "narrow", "mobile"] as const;
-// export type DisplayMode = {} & (typeof DISPLAY_MODES)[number];
-// export const useDisplayMode = pureUseDisplayMode<DisplayMode>;

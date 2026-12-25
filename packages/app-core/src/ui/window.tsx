@@ -24,6 +24,7 @@ const styles = galeStyles({
     },
     bar: {
         height: "44px",
+        minHeight: "44px",
     },
     content: {
         border: `1px solid ${tokens.colorNeutralStroke3}`

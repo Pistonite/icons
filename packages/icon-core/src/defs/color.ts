@@ -50,3 +50,18 @@ export const DEV_PALETTE = [
     DEV_COLOR_SECONDARY,
     DEV_COLOR_MODIFIER,
 ] as const satisfies PistconPalette;
+
+const DEFAULT_COLOR_FRAME = {
+    outline: 0xffd5a269,
+    fill: 0xfffefec1,
+} as const satisfies PistconColor;
+const DEFAULT_COLOR_ICON = {
+    outline: 0xff285e8c,
+    fill: 0xffb5ffff,
+} as const satisfies PistconColor;
+export const DEFAULT_PALETTE = [
+    DEFAULT_COLOR_FRAME,
+    DEFAULT_COLOR_ICON,
+    DEFAULT_COLOR_ICON,
+    TRANSPARENT,
+] as const satisfies PistconPalette;

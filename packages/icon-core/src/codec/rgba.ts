@@ -28,7 +28,52 @@ export class RgbaArray {
         }
         this.data[y * this.width + x] = rgba;
     }
+
+    /**
+     * Overlay another RGBA image on top of this; must have the same width and height.
+     */
+    public overlay(top: RgbaArray) {
+        if (top.data.length !== this.data.length || top.width !== this.width) {
+            return;
+        }
+        const len = top.data.length;
+        for (let i = 0; i < len; i++) {
+            this.data[i] = rgbaAlphaBlend(this.data[i], top.data[i]);
+        }
+    }
 }
+
+/**
+ * Blend 2 pixels (0xAABBGGRR, alpha not premultiplied) with source-over, so that drawing the result
+ * on any background is the same as drawing bottom, then top (up to rounding)
+ */
+export const rgbaAlphaBlend = (bottom: number, top: number): number => {
+    const topA = top >>> 24;
+    if (topA === 0xff) {
+        return top;
+    }
+    const bottomA = bottom >>> 24;
+    if (bottomA === 0) {
+        return top;
+    }
+    const topR = top & 0xff;
+    const topG = (top >> 8) & 0xff;
+    const topB = (top >> 16) & 0xff;
+    const bottomR = bottom & 0xff;
+    const bottomG = (bottom >> 8) & 0xff;
+    const bottomB = (bottom >> 16) & 0xff;
+    // weights are scaled by 0xff * 0xff
+    const topWeight = topA * 0xff;
+    const bottomWeight = bottomA * (0xff - topA);
+    // never 0, since bottomA > 0 and topA < 0xff here
+    const totalWeight = topWeight + bottomWeight;
+    const r = Math.round((topR * topWeight + bottomR * bottomWeight) / totalWeight);
+    const g = Math.round((topG * topWeight + bottomG * bottomWeight) / totalWeight);
+    const b = Math.round((topB * topWeight + bottomB * bottomWeight) / totalWeight);
+    const a = Math.round(totalWeight / 0xff);
+
+    return ((a << 24) | (b << 16) | (g << 8) | r) >>> 0;
+};
 
 /** Remove the alpha component by setting it to 255 */
 export const rgbaRemoveAlpha = (rgba: number): number => {
@@ -257,6 +302,57 @@ const parseDecColorNumSafe = (
 
 if (import.meta.vitest) {
     const { describe, it, expect } = import.meta.vitest;
+
+    describe("rgbaAlphaBlend", () => {
+        it.each([
+            // opaque top replaces bottom
+            [0xff332211, 0xff665544, 0xff665544],
+            // transparent bottom has no effect
+            [0x00332211, 0x80665544, 0x80665544],
+            // transparent top has no effect
+            [0xff332211, 0x00665544, 0xff332211],
+            [0x80332211, 0x00665544, 0x80332211],
+            // opaque bottom stays opaque
+            [0xff000000, 0x80ffffff, 0xff808080],
+            // both translucent
+            [0x800000ff, 0x80ff0000, 0xc0aa0055],
+            // nearly invisible bottom barely affects the color
+            [0x01ffffff, 0x80000000, 0x80010101],
+        ])("blends bottom=%s, top=%s", (bottom, top, expected) => {
+            expect(rgbaAlphaBlend(bottom, top).toString(16)).toBe(expected.toString(16));
+        });
+
+        it("is the same as drawing bottom, then top on any background", () => {
+            // reference: unrounded source-over, [r, g, b, a] with premultiplied color, all 0-255
+            const draw = (background: number[], rgba: number): number[] => {
+                const alpha = (rgba >>> 24) / 255;
+                const source = [rgba & 0xff, (rgba >> 8) & 0xff, (rgba >> 16) & 0xff, 255];
+                return source.map((c, i) => c * alpha + background[i] * (1 - alpha));
+            };
+            const alphas = [0, 1, 2, 64, 127, 128, 200, 254, 255];
+            const colors = [0x000000, 0xffffff, 0x0080ff, 0xc81e5a];
+            const pixels = alphas.flatMap((a) => colors.map((c) => ((a << 24) | c) >>> 0));
+            const backgrounds = pixels.map((p) => draw([0, 0, 0, 0], p));
+
+            let maxColorError = 0;
+            let maxAlphaError = 0;
+            for (const bottom of pixels) {
+                for (const top of pixels) {
+                    const blended = rgbaAlphaBlend(bottom, top);
+                    for (const background of backgrounds) {
+                        const actual = draw(background, blended);
+                        const expected = draw(draw(background, bottom), top);
+                        const errors = actual.map((c, i) => Math.abs(c - expected[i]));
+                        maxColorError = Math.max(maxColorError, errors[0], errors[1], errors[2]);
+                        maxAlphaError = Math.max(maxAlphaError, errors[3]);
+                    }
+                }
+            }
+            // rounding the blended color and alpha to integers adds at most 0.5 each
+            expect(maxColorError).toBeLessThan(1.0001);
+            expect(maxAlphaError).toBeLessThan(0.5001);
+        });
+    });
 
     describe("rgbaToRgbaCss", () => {
         it.each([
